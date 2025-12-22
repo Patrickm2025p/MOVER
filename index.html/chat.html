@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TradeConnect - Chat &amp; Social Feed</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2930d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221b10",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Spline Sans', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #ff6b6b 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .glass-panel {
+            background: rgba(30, 30, 35, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2); 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4); 
+        }
+
+        @keyframes slideRight {
+            0% { transform: translateX(0); opacity: 0.8; }
+            50% { transform: translateX(4px); opacity: 1; }
+            100% { transform: translateX(0); opacity: 0.8; }
+        }
+        
+        .animate-arrow {
+            animation: slideRight 1.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-white overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation (Mobile/Tablet visible, Desktop hidden or simplified) -->
+<nav class="glass-panel border-b border-white/10 p-4 flex justify-between items-center lg:hidden z-50">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center font-bold text-white">T</div>
+<span class="font-bold text-lg">TradeConnect</span>
+</div>
+<button class="material-icons-round text-white">menu</button>
+</nav>
+<!-- Main Layout Grid -->
+<div class="flex-1 flex overflow-hidden max-w-[1920px] mx-auto w-full p-0 lg:p-6 gap-6">
+<!-- Left Sidebar: Chat & Navigation -->
+<aside class="hidden lg:flex flex-col w-1/4 min-w-[320px] max-w-[400px] glass-panel rounded-xl h-full overflow-hidden shadow-2xl">
+<!-- User Header -->
+<div class="p-6 border-b border-white/10 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover border-2 border-primary" data-alt="User profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYPhcFi3Jkzi9dOdz0d45AqApL99fipFp4Ecn_T6bBHIUvOF0xNPJdxnHTsXbwyyalztzN8iWaWZ9c1sWYVLGFQ_GESt8thaGgzSdZrpx2q3YCQwEX0kGUjEqY4mq8JZrs0tlEiKSgqSthAMg0HHRLIA6O-R2pZvgrNyE8cKsrtdteYtl01EPkXOl3eCQVKcRGCq7D222EYTlCWzhPmehwvBTKmy0Z1dVfpI50rFQvmshVXVDAGwJNQ6G1zP9DY4ZLKqgxdh_b5ps"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-[#221b10] rounded-full"></span>
+</div>
+<div>
+<h3 class="font-bold text-lg leading-tight">Alex Trader</h3>
+<p class="text-xs text-gray-400">Online • Pro Account</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition">
+<span class="material-icons-round text-gray-300">settings</span>
+</button>
+</div>
+<!-- Search & New Chat -->
+<div class="p-4 space-y-4">
+<div class="relative">
+<span class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+<input class="w-full bg-black/20 border border-white/5 rounded-full pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-gray-200 placeholder-gray-500 transition" placeholder="Search chats or traders..." type="text"/>
+</div>
+<button class="w-full bg-primary/20 hover:bg-primary/30 text-primary border border-primary/30 rounded-full py-3 text-sm font-semibold flex items-center justify-center gap-2 transition">
+<span class="material-icons-round text-sm">add_comment</span> New Chat
+                </button>
+</div>
+<!-- Chat List -->
+<div class="flex-1 overflow-y-auto px-2">
+<!-- Chat Item Active -->
+<div class="p-3 rounded-lg bg-white/10 cursor-pointer mb-1 border-l-4 border-primary">
+<div class="flex gap-3">
+<div class="relative flex-shrink-0">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Contact profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuHQo5YipWgg3A-23QS4ufqec1bZfuEHBil5rRTUYf3cEmDuNQ-J3xm3kEXHd3LdjcDF08br9-b8ErH02OfqgO72B5lu68yWFuSWH7CtUYQDgQwXnfNQYFzpVKMqdVkn2qW_s3pYxkeaRuzjpyAXpj5Kqj2F9ieU4YJdK3v7CPm9K2tHwyep8XR2zk_O23ApqtEcjrqFq6cKiBIU7UY0uXYh4PFSVW7E8GbVTIPJ1Ll2fVgYAtFkLytwEE82WbhIPYFvuY38qHRwo"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h4 class="font-semibold text-sm truncate">Broker Sarah</h4>
+<span class="text-xs text-primary font-medium">10:42 AM</span>
+</div>
+<p class="text-xs text-gray-300 truncate">I've attached the latest Q3 report for Tesla.</p>
+</div>
+</div>
+</div>
+<!-- Chat Item -->
+<div class="p-3 rounded-lg hover:bg-white/5 cursor-pointer mb-1 border-l-4 border-transparent">
+<div class="flex gap-3">
+<div class="relative flex-shrink-0">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Contact profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCESn8z1rU9NdM9Kgh1bC_Ehp61FfAi-0pNxUv1wucx0S-bO3IvKlDLpq-4wWFpDQ6u70d8l-67sa4rlkV-PyXMD4HbFu_sFxGL-Og007YwFeiS1u0c7JPHUgI7IzZW57k7jkN3NJAFntcF8fqTtTBUJAgaH16v-CsN3IqjzgciDAuI4ngUfYowja2GpPK_GLoxC8XyMqMNJ7Th570N8GHcpjXL9cYDuIQKlN3ezyN4dh2hYa0adMbDLg4rE3lgMEXUObrzfI1Um2c"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-gray-500 border-2 border-[#221b10] rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h4 class="font-semibold text-sm text-gray-200 truncate">Crypto Whales Group</h4>
+<span class="text-xs text-gray-500">Yesterday</span>
+</div>
+<p class="text-xs text-gray-500 truncate">Mike: Did you see the dip?</p>
+</div>
+</div>
+</div>
+<!-- Chat Item -->
+<div class="p-3 rounded-lg hover:bg-white/5 cursor-pointer mb-1 border-l-4 border-transparent">
+<div class="flex gap-3">
+<div class="relative flex-shrink-0">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Contact profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPIDao7684JBYsTxzj_-0AUd1LTQ3fP-NAZzlJV-mBpfpZzRuhn6dmtXIX9rXnWUxBN0yCHdCW_AxlJR8H2t2iB6ToCgvD6kh-Qqyt_bYfZB6Lh_wbvuDUMSYa7LeGcNDgqzf0wRz1pUipFcJaGPJKxml8L7fAVB1fmTU0lqbQjNqywYL54oDiGbqMF0q3VtiznblS-uH0m-suAWydbpdraBFYSE7lZUz-ijR_5CqLXiBi45P2-35CIjqFsI9tRCkiNtulOjejHt8"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h4 class="font-semibold text-sm text-gray-200 truncate">David Miller</h4>
+<span class="text-xs text-gray-500">Yesterday</span>
+</div>
+<p class="text-xs text-gray-500 truncate">Attachment: contract_draft_v2.pdf</p>
+</div>
+</div>
+</div>
+<!-- Chat Item -->
+<div class="p-3 rounded-lg hover:bg-white/5 cursor-pointer mb-1 border-l-4 border-transparent">
+<div class="flex gap-3">
+<div class="relative flex-shrink-0">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Contact profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8Dx5rDiPaecMcBkUJ2EODS0NMkEs0W9yLyofrMheJDcKEMq3e2mLHmKwbXahxTfhAq7e1YyPqRCTrMs9VjF82HO5x4jgr92pLjzvSjJQAxbJgbxRDQqPytd_WA8XymdkcxEOprxS0wDlXtoIfdFjRSrc3zu6niAF4mAAR34NzF6vxPLQiFUMVjhg_ux2ALC2G8bXnWRpTedQInwdzlX0MNKi8GUbuh0VFhoxAl-UbzzDuSaoiFKZq8d3Sy1ppvFya_UhIKuDVklU"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-1">
+<h4 class="font-semibold text-sm text-gray-200 truncate">Support Team</h4>
+<span class="text-xs text-gray-500">2d ago</span>
+</div>
+<p class="text-xs text-gray-500 truncate">Your ticket #9921 has been resolved.</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Column: Social Feed -->
+<main class="flex-1 flex flex-col h-full overflow-hidden min-w-0">
+<!-- Header for Mobile/Tablet only visible when left sidebar is hidden -->
+<div class="lg:hidden p-4">
+<h1 class="text-xl font-bold">Feed</h1>
+</div>
+<div class="flex-1 overflow-y-auto pr-0 lg:pr-2 pb-20 lg:pb-0 scroll-smooth space-y-6">
+<!-- Stories Row -->
+<div class="flex gap-4 overflow-x-auto pb-4 pt-2 px-1 snap-x no-scrollbar">
+<div class="w-28 h-40 flex-shrink-0 rounded-xl bg-gradient-to-br from-primary to-orange-600 relative overflow-hidden cursor-pointer shadow-lg hover:scale-105 transition snap-start">
+<div class="absolute inset-0 bg-black/20"></div>
+<div class="absolute bottom-2 left-2 text-white font-bold text-sm leading-tight">Add Your<br/>Story</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white text-primary flex items-center justify-center">
+<span class="material-icons-round text-lg">add</span>
+</div>
+</div>
+<div class="w-28 h-40 flex-shrink-0 rounded-xl relative overflow-hidden cursor-pointer shadow-lg border border-white/10 snap-start">
+<img class="w-full h-full object-cover" data-alt="Stock market graph blue" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlkC80zJKIoLR68H0YQSeD-pgoN-GPV8K2ZD26gz6SlKYn1RM3dVlVz5Per1ioyYn018iMoT4bOvPf2OptsIASW-F8imbxAHJd5a_GaD_5KYBRsSfzeyDGXoSDPMt8uW0He2G2N2DjXpIPPRAHSYwkESXK3EBAkENOrD4Ruri73H8RAyydiCHnepdHHduc1OpvV-A0MFhupGyILsy4EklA9zBMXjKvSSzABkLM9nOJ2Ipl0wBAVc8MSS17yg0i_pPAxgZE7WLxS_c"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+<div class="absolute bottom-2 left-2 text-white text-xs font-semibold">Tech Updates</div>
+<div class="absolute top-2 left-2 p-1 rounded-full border border-white/30">
+<img class="w-6 h-6 rounded-full" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUlyTvaEb4urtfxjCSnm6wLBXuuhLFpm1RFsWNIwXDZTmF8H0aiF8BMZL2qpVvEdrupx5DXU0FgA_4AIGVmLeQbHACRjcT1tw1z7NrZskF77d4fICsAtZoeeiPa82LNFX38oLNEYh2Xk1uDcxiyZQq44l-vPGPHIoO0Wa6VfGize1yOdw9XBur4avNbMWQdRu3iUZuNXehtX1xBLMs0SdmVrRBaIPYLzR6aVL8shonGbCBgN4MQvnjrxsyII1qkIcZ03xh5Y-T0K4"/>
+</div>
+</div>
+<div class="w-28 h-40 flex-shrink-0 rounded-xl relative overflow-hidden cursor-pointer shadow-lg border border-white/10 snap-start">
+<img class="w-full h-full object-cover" data-alt="Office desk meeting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIJdSJHkF_OcYfX3Wp48SisAQHPBFSgM2vjeEXMuiLxncTVAmBzgbhJAgGCBqW5ZNOySJPmqW-OpwhlPYDzfYASL9f23rKftwNi3p3HsdCwks_Dhw5hqynJZgtdNDkQspT8vgGrPsY1-0gYOwFMVrbFQ_G1OaeK2fcDLIf6mpAnPETTxGI7Max7d42gCv1x32keojvsGy_vXsKx6BAYjTAmiSbSYm-bJQFNgEIAZDejsdYP5-PiQyFjg4uVceUkvznatNLjmip4gc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+<div class="absolute bottom-2 left-2 text-white text-xs font-semibold">New Merge</div>
+<div class="absolute top-2 left-2 p-1 rounded-full border border-white/30">
+<img class="w-6 h-6 rounded-full" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNTnccUxNRBSFaimolYzdmPN9lYYZdCyjOmZog9e1CItOnOMnhZa1BAdyoahPquFjDq3VaVMyohpiidKUvYg7vRl4l89wh7FGZv3XB4fxsdT5lr6XG64Bx4segxXl6nmEC_OL1V7NUv0PdwlOLAM4kXZosnLTl8KzSd7xwvYQONF_Hjb-0L5wvMhohFUAHo601yZbnuScR3m29anWzjnB6isv6QK9yulTd-nYcw16cQYwj2_Za0utJCCMSkclLgvu8FPfu4IqGkkM"/>
+</div>
+</div>
+</div>
+<!-- Feed Post 1: Auction -->
+<div class="glass-panel rounded-xl overflow-hidden shadow-lg animate-fade-in-up">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border border-white/10" data-alt="Poster avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD26AYC8KyxZVZFsm_OYGXxBQXeKWtlCPaEw8Dn-BCqcSYtFbG5oYwy8VaQC1ZSZ7fDSgdQQ355PQD2AkfWei-WJ8e3cfzbr1rLY0HZowaPA65cYHwozb5GncjIf3ChrZQzM0Ixd59vtGUCuegHpJOm_Yx4qWc8j8g0ctqV81bbXKxXRB498UKwQE1hF38h246kqpoRLLYuiTsqL7w_QhNhDMcHkmLXtDQDMOR-MA8GIBnJqVnSP2m9H6YWc3ZqkilxHGkKKzaWqkg"/>
+<div>
+<h4 class="font-bold text-sm text-white">Silicon Ventures</h4>
+<span class="text-xs text-gray-400">2 hours ago • San Francisco</span>
+</div>
+</div>
+<button class="material-icons-round text-gray-400 hover:text-white">more_horiz</button>
+</div>
+<div class="px-4 pb-2">
+<p class="text-sm text-gray-200 mb-3">🔥 Offering 5% equity share in our latest AI logistics startup. Pre-seed round closing soon. Valuation cap at $5M. Check the attached pitch deck.</p>
+<div class="bg-black/30 rounded-lg p-3 flex items-center gap-3 mb-4 border border-white/5 cursor-pointer hover:bg-black/40 transition">
+<div class="w-10 h-10 rounded bg-red-500/20 text-red-400 flex items-center justify-center">
+<span class="material-icons-round">picture_as_pdf</span>
+</div>
+<div class="flex-1">
+<div class="text-sm font-semibold">Pitch_Deck_v3.pdf</div>
+<div class="text-xs text-gray-500">2.4 MB</div>
+</div>
+<span class="material-icons-round text-gray-500">download</span>
+</div>
+</div>
+<div class="relative h-64 bg-gray-900 w-full group overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-700" data-alt="Data analytics screen abstract" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDITGgXTtLASSeFikKoYgG-CQY1eFl4hWSLEtnOFNDohTutWG7_N2SvvWFhCu-ln88vO6dLSm7FaYbUpWr5k9v-O-V-I4peFfh7I6kF7e_ltq6EtXRQKm2_wC6YwROXzHTDqtSmYiYlEm4MpBhxeHXkDK2p_La-7CP9BxooqdTlyVf6vveYOLmOVR78mNI-iOdA_2L1Ih2E3nmq2sK0oOyibQyGbIhUscIvd7AK5ODTkwn2hbjTOPu7LqI7_kooHqFfraUCMwCwVwk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<span class="bg-primary text-white text-xs font-bold px-2 py-1 rounded mb-2 inline-block">AUCTION LIVE</span>
+<h3 class="text-xl font-bold">5% Equity Share Bundle</h3>
+</div>
+<!-- BUY CTA -->
+<button class="bg-primary hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full shadow-lg shadow-orange-500/30 flex items-center gap-2 transition transform hover:-translate-y-1" onclick="document.getElementById('tradeModal').classList.remove('hidden')">
+                                Buy my share
+                                <span class="material-icons-round animate-arrow">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="p-4 border-t border-white/5 flex items-center justify-between">
+<div class="flex gap-4">
+<button class="flex items-center gap-1 text-gray-400 hover:text-pink-400 transition group">
+<span class="material-icons-round group-hover:scale-110 transition">thumb_up</span>
+<span class="text-xs font-medium">1.2k</span>
+</button>
+<button class="flex items-center gap-1 text-gray-400 hover:text-blue-400 transition group">
+<span class="material-icons-round group-hover:scale-110 transition">chat_bubble_outline</span>
+<span class="text-xs font-medium">48</span>
+</button>
+<button class="flex items-center gap-1 text-gray-400 hover:text-green-400 transition group">
+<span class="material-icons-round group-hover:scale-110 transition">share</span>
+</button>
+</div>
+<div class="flex gap-2">
+<button class="text-xl hover:scale-125 transition">🔥</button>
+<button class="text-xl hover:scale-125 transition">🚀</button>
+<button class="text-xl hover:scale-125 transition">💎</button>
+</div>
+</div>
+</div>
+<!-- Feed Post 2: News -->
+<div class="glass-panel rounded-xl overflow-hidden shadow-lg">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border border-white/10" data-alt="Poster avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxnx7nIXAPvQ7227WVux8gp4c6NAzHsWxLRb5eNCdek4bRxqXrNBFG7XYwpj4AZjOuYu6GZNYHOv2SWyPZvCPfOCDbeeSy3wZwWZuAhf02sZ4SmaTYgmzvxsfFBYgf4W0iSYRsuLsAPZEyelGs5eFVnImGybY0Rs8Jl45hVQZK5WCcdVZyGaik10vUiRD-dC9Gepew0wSFSaHIS88dBEbaUJj4N_TrGwP21o18ls6JdF4q8T39ZrPJOBl1fTWg-ZO7vFiSugeQ2wk"/>
+<div>
+<h4 class="font-bold text-sm text-white">Daily Crypto News</h4>
+<span class="text-xs text-gray-400">5 hours ago • Global</span>
+</div>
+</div>
+</div>
+<div class="px-4 pb-2">
+<p class="text-sm text-gray-200">Bitcoin surges past $60k resistance as institutional demand grows. Are we entering a new bull run? 📈</p>
+</div>
+<div class="px-4 pb-4">
+<img class="w-full h-48 object-cover rounded-lg border border-white/10" data-alt="Cryptocurrency coins graphic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPf_iXVWw09uti4gBzA1qkiQMVND-dAvalha1rWeTMHWpt-s9w__C2uUJ7n4l7GrczfXyMzvK7n8fz6CZAh_ld2hTTJ5eQADcHY0g2DwZgV7SqMPfGkUXTM_od9QfdXiZOZJOV-7X-nieEHSs2ptI56bTES0pIBev203Sy79pIKWjzV-LT0_ZEeqvHsYeS8-QzJem6xNbZ6jTUS1E7GvXfXApgQBCKdNT5PtI3hmAS3UZKBSDFhhvHeKcN88P3tYp_KmyldpSpwyY"/>
+</div>
+<div class="p-4 border-t border-white/5 flex items-center justify-between">
+<div class="flex gap-4">
+<button class="flex items-center gap-1 text-gray-400 hover:text-pink-400 transition">
+<span class="material-icons-round">thumb_up</span>
+<span class="text-xs font-medium">8.5k</span>
+</button>
+<button class="flex items-center gap-1 text-gray-400 hover:text-gray-200 transition">
+<span class="material-icons-round">thumb_down</span>
+</button>
+<button class="flex items-center gap-1 text-gray-400 hover:text-blue-400 transition">
+<span class="material-icons-round">chat_bubble_outline</span>
+<span class="text-xs font-medium">942</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Sidebar: Contextual/Wallet (Hidden on Tablet/Mobile) -->
+<aside class="hidden xl:flex flex-col w-1/4 min-w-[300px] max-w-[380px] gap-6">
+<!-- Wallet Snapshot -->
+<div class="glass-panel rounded-xl p-6 shadow-lg">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-bold text-lg">My Portfolio</h3>
+<button class="text-primary text-xs font-semibold hover:underline">VIEW ALL</button>
+</div>
+<div class="text-3xl font-bold mb-1">$42,593.00</div>
+<div class="text-green-400 text-sm font-medium flex items-center gap-1 mb-6">
+<span class="material-icons-round text-sm">trending_up</span> +12.5% (24h)
+                </div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-500">
+<span class="material-icons-round">currency_bitcoin</span>
+</div>
+<div>
+<div class="font-bold text-sm">Bitcoin</div>
+<div class="text-xs text-gray-400">0.45 BTC</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-sm">$28,100</div>
+<div class="text-xs text-green-400">+2.4%</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-500">
+<span class="material-icons-round">token</span>
+</div>
+<div>
+<div class="font-bold text-sm">Ethereum</div>
+<div class="text-xs text-gray-400">4.2 ETH</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-bold text-sm">$8,240</div>
+<div class="text-xs text-red-400">-1.2%</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Chat (Contextual) -->
+<div class="glass-panel rounded-xl flex-1 flex flex-col shadow-lg overflow-hidden border border-white/10">
+<div class="p-4 border-b border-white/10 bg-black/20 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="font-bold text-sm">Broker Sarah</span>
+</div>
+<div class="flex gap-2">
+<button class="material-icons-round text-gray-400 text-sm hover:text-white">phone</button>
+<button class="material-icons-round text-gray-400 text-sm hover:text-white">videocam</button>
+</div>
+</div>
+<div class="flex-1 p-4 overflow-y-auto space-y-4 bg-black/10">
+<div class="flex gap-2 items-end">
+<img class="w-6 h-6 rounded-full mb-1" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvqOiHJbtBl0wDexBnbatSBuIQsJcnDx3sEyofsu85dkWXsk-u32CLjMx-8umnRJbUikg7crsbfin-sjmBX-m1gtQcB54uwUtFi-VtJOt_Vy-DDZgYLAXjRFUVu-B42LG1zxSN3Jw4UErKiNvUigiT8lB4-HixmYM9-wOvywNle9wzgWpx18gjTW-URFEuQLwXBFxXVOLyCGPr-jlLJHdSOWYr3yOVAGSe3oKcIuflfYPAv1MUccoQOuIahPkPS9jedYO5MLClhHw"/>
+<div class="bg-white/10 p-3 rounded-2xl rounded-bl-none text-sm max-w-[80%]">
+                            Here is the file you requested.
+                        </div>
+</div>
+<div class="flex gap-2 items-end flex-row-reverse">
+<div class="bg-primary p-3 rounded-2xl rounded-br-none text-sm text-white max-w-[80%]">
+                            Thanks Sarah! I'll take a look.
+                        </div>
+</div>
+<div class="flex gap-2 items-end">
+<img class="w-6 h-6 rounded-full mb-1" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI-DSkII1-F-WUelNkcaDQRKzRA9lYjnKVDtqbJFjbiC8G9MDE_S_fBYHt_AEuRu0icxa8-dJCWorsRvOTielYuqAUDP9xHIP9ZcAbNF7LDkCpaRSz5ZusF5uDwA-ShyoP0zcLDf_9At_tNRATo2ZnBqkBTtrJxlJUDES-HE7RH-ZiBDsGxX1XwfeiJTFwiCgC0qv9GOXc12hiPcTzEEtTdhl6uaOM0UuiN1n1YdMqDw8nmMV36o8Z8YfW33vwIDSi_792KthV99o"/>
+<div class="bg-white/10 p-3 rounded-2xl rounded-bl-none text-sm max-w-[80%]">
+<div class="flex items-center gap-2 bg-black/20 p-2 rounded mb-1">
+<span class="material-icons-round text-red-400">picture_as_pdf</span>
+<span class="text-xs truncate w-24">Tesla_Q3.pdf</span>
+</div>
+                           Let me know your thoughts.
+                        </div>
+</div>
+</div>
+<div class="p-3 bg-black/20 border-t border-white/10">
+<div class="flex items-center gap-2">
+<button class="material-icons-round text-gray-400 hover:text-white">attach_file</button>
+<input class="flex-1 bg-white/5 border-none rounded-full py-2 px-4 text-sm focus:ring-1 focus:ring-primary text-white placeholder-gray-500" placeholder="Type a message..." type="text"/>
+<button class="material-icons-round text-primary hover:text-orange-400">send</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Trade Modal (Hidden by default) -->
+<div class="fixed inset-0 z-[100] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" id="tradeModal">
+<div class="glass-panel w-full max-w-md rounded-2xl p-6 relative animate-fade-in-down border border-white/20 shadow-2xl">
+<button class="absolute top-4 right-4 text-gray-400 hover:text-white material-icons-round" onclick="document.getElementById('tradeModal').classList.add('hidden')">close</button>
+<h2 class="text-2xl font-bold mb-1">Confirm Purchase</h2>
+<p class="text-sm text-gray-400 mb-6">You are buying 5% Equity Share from Silicon Ventures.</p>
+<form class="space-y-4">
+<div>
+<label class="block text-xs font-medium text-gray-300 mb-1">Investment Amount</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">$</span>
+<input class="w-full bg-black/40 border border-white/10 rounded-lg pl-8 pr-4 py-3 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition" type="number" value="5000"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-gray-300 mb-1">Create Transaction Password</label>
+<input class="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition mb-2" placeholder="••••••••" type="password"/>
+<!-- Strength Meter -->
+<div class="flex gap-1 h-1">
+<div class="flex-1 bg-green-500 rounded-full"></div>
+<div class="flex-1 bg-green-500 rounded-full"></div>
+<div class="flex-1 bg-green-500 rounded-full"></div>
+<div class="flex-1 bg-gray-600 rounded-full"></div>
+</div>
+<div class="flex justify-between mt-1">
+<span class="text-xs text-green-400">Strong</span>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full bg-primary hover:bg-orange-600 text-white font-bold py-3 rounded-lg shadow-lg shadow-primary/20 transition flex justify-center items-center gap-2" onclick="this.innerHTML = 'Processing...'; setTimeout(() =&gt; { document.getElementById('walletView').classList.remove('hidden'); document.getElementById('tradeModal').classList.add('hidden'); }, 1500);" type="button">
+                        Confirm &amp; Pay
+                        <span class="material-icons-round text-sm">lock</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Wallet View Overlay (Simulated post-purchase screen) -->
+<div class="fixed inset-0 z-[100] hidden bg-black/90 flex items-center justify-center p-4" id="walletView">
+<div class="w-full max-w-4xl h-[80vh] glass-panel rounded-3xl p-8 relative flex flex-col">
+<button class="absolute top-6 right-6 text-gray-400 hover:text-white material-icons-round text-3xl" onclick="document.getElementById('walletView').classList.add('hidden')">close</button>
+<div class="flex items-center gap-4 mb-8">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center text-3xl shadow-lg">
+                    🎉
+                </div>
+<div>
+<h2 class="text-3xl font-bold">Purchase Successful!</h2>
+<p class="text-gray-400">Your equity share has been added to your wallet.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-white/5 rounded-xl p-6 border border-white/10">
+<div class="text-gray-400 text-sm mb-1">Current Value</div>
+<div class="text-3xl font-bold">$5,250.00</div>
+<div class="text-green-400 text-sm mt-1 flex items-center">
+<span class="material-icons-round text-sm mr-1">trending_up</span> +5.0%
+                    </div>
+</div>
+<div class="bg-white/5 rounded-xl p-6 border border-white/10">
+<div class="text-gray-400 text-sm mb-1">Share Size</div>
+<div class="text-3xl font-bold">5.0%</div>
+<div class="text-gray-400 text-sm mt-1">Silicon Ventures</div>
+</div>
+<div class="bg-white/5 rounded-xl p-6 border border-white/10">
+<div class="text-gray-400 text-sm mb-1">Projected ROI</div>
+<div class="text-3xl font-bold text-primary">12-18%</div>
+<div class="text-gray-400 text-sm mt-1">Annualized</div>
+</div>
+</div>
+<div class="flex-1 bg-black/20 rounded-xl p-6 border border-white/5 relative overflow-hidden">
+<div class="absolute top-6 left-6 font-bold text-lg">Share Evolution</div>
+<!-- Abstract Graph Visual -->
+<div class="absolute inset-0 top-16 flex items-end px-4 pb-4 gap-2 opacity-80">
+<div class="w-full h-[20%] bg-blue-500/30 rounded-t"></div>
+<div class="w-full h-[35%] bg-blue-500/40 rounded-t"></div>
+<div class="w-full h-[30%] bg-blue-500/30 rounded-t"></div>
+<div class="w-full h-[50%] bg-blue-500/50 rounded-t"></div>
+<div class="w-full h-[45%] bg-blue-500/40 rounded-t"></div>
+<div class="w-full h-[60%] bg-blue-500/60 rounded-t"></div>
+<div class="w-full h-[75%] bg-primary rounded-t shadow-[0_0_20px_rgba(242,147,13,0.5)]"></div>
+</div>
+<!-- Grid Lines -->
+<div class="w-full h-full border-t border-dashed border-white/10 absolute top-1/4"></div>
+<div class="w-full h-full border-t border-dashed border-white/10 absolute top-2/4"></div>
+<div class="w-full h-full border-t border-dashed border-white/10 absolute top-3/4"></div>
+</div>
+</div>
+</div>
+</body></html>

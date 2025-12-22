@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trendings UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6d13ec",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#181022",
+                        "card-light": "#ffffff",
+                        "card-dark": "#241a33",
+                        "text-primary-light": "#1f1f1f",
+                        "text-primary-dark": "#ffffff",
+                        "text-secondary-light": "#6b7280",
+                        "text-secondary-dark": "#9ca3af",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for horizontal scroll areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-primary-light dark:text-text-primary-dark min-h-screen">
+<!-- Responsive Container -->
+<div class="w-full max-w-md mx-auto bg-background-light dark:bg-background-dark relative flex flex-col min-h-screen md:max-w-3xl lg:max-w-5xl">
+<!-- Header -->
+<header class="flex items-center justify-between p-5 pt-8 bg-background-light dark:bg-background-dark sticky top-0 z-20 backdrop-blur-md bg-opacity-90 dark:bg-opacity-90">
+<div>
+<div class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium uppercase tracking-wider mb-1">Today, Oct 24</div>
+<h1 class="text-2xl font-bold tracking-tight">Trendings</h1>
+</div>
+<button class="relative p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-background-light dark:border-background-dark"></span>
+</button>
+</header>
+<!-- Main Content Scroll Area -->
+<main class="flex-1 overflow-y-auto pb-24 space-y-8">
+<!-- Hero News Carousel Section -->
+<section>
+<div class="flex items-center justify-between px-5 mb-3">
+<h2 class="text-lg font-bold">Top News Headlines</h2>
+<a class="text-primary text-sm font-semibold hover:text-primary/80" href="#">See all</a>
+</div>
+<!-- Horizontal Scroll Container / Responsive Grid -->
+<div class="flex overflow-x-auto gap-4 px-5 pb-4 no-scrollbar snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:snap-none md:overflow-visible">
+<!-- News Card 1 -->
+<div class="relative min-w-[280px] md:min-w-0 h-64 rounded-2xl overflow-hidden snap-center md:snap-align-none group cursor-pointer shadow-lg">
+<img alt="Futuristic technology conference stage with blue lights" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Futuristic technology conference stage with blue lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEVn9Lp8c-j_6ceku4fIFUDDhK-PHGWZYlds7hdTCAlZaJt6zu9dx8lw248VoWxRREf6yBQxp-QKrVCo_RDm4OrxAqS0zSvY4f_2N1HKDcS0D2d4Uo0WbBpH4N4Jphf-VBmiECMop3U99sdaIgb_ZLNOGCFpxip3W0sOH-41vYtUtwZlXi-ZY2P9iZVN7OZxKlqeX6ns3BwD_zcOe_7ntvZ5YL4W_65PXQgNEoKbYVi-VGqcxXKfFUa12xoe1UJryGQtlq1wDdznw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-5 w-full">
+<span class="inline-block px-2 py-1 bg-primary text-white text-[10px] font-bold rounded mb-2 uppercase tracking-wide">Technology</span>
+<h3 class="text-white text-xl font-bold leading-tight mb-1 line-clamp-2">Global Tech Summit Begins in San Francisco</h3>
+<p class="text-gray-300 text-xs">2 hours ago</p>
+</div>
+</div>
+<!-- News Card 2 -->
+<div class="relative min-w-[280px] md:min-w-0 h-64 rounded-2xl overflow-hidden snap-center md:snap-align-none group cursor-pointer shadow-lg">
+<img alt="Abstract colorful financial growth graph" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Abstract colorful financial growth graph" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXUcbSnrSMRyqeys7-BY_3PEzWWRnVdDCsB8pwsBTG3K0cVPFnS95OIgCj_ixLLuski2sv16XhSFAKdlGmhjrI4Hl6oIZiEQ5Q4WLxZFC1Kg0j_MlmHeoUfmH5zBMfXYZnn2leu4AT_v3yLBD-90uGCf-Ucp5bJt8rv-u4GFs-YROqV6n-Y4OkGnkb5xFxp4ArfNU4Mfa6JY0SqVLhIhfal89wuSGCIdYSvEzmFbPGzRnmHagqLQeaflOSx4HCxXYL0aipUArSbNU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-5 w-full">
+<span class="inline-block px-2 py-1 bg-purple-600 text-white text-[10px] font-bold rounded mb-2 uppercase tracking-wide">Finance</span>
+<h3 class="text-white text-xl font-bold leading-tight mb-1 line-clamp-2">Crypto Markets Hit Record Highs Today</h3>
+<p class="text-gray-300 text-xs">4 hours ago</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Market Movers Section -->
+<section class="px-5">
+<h2 class="text-lg font-bold mb-3">Market Movers</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Bullish Card -->
+<div class="bg-card-light dark:bg-card-dark p-4 rounded-xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-8 h-8 rounded-full bg-[#0bda6f]/10 flex items-center justify-center text-[#0bda6f]">
+<span class="material-symbols-outlined text-lg">trending_up</span>
+</div>
+<span class="text-xs font-semibold text-text-secondary-light dark:text-text-secondary-dark uppercase">Bullish</span>
+</div>
+<h3 class="text-xl font-bold mt-2">NVDA</h3>
+<p class="text-[#0bda6f] font-bold text-lg">+4.5%</p>
+</div>
+<!-- Decorative bg graphic -->
+<div class="absolute -right-4 -bottom-4 opacity-10 dark:opacity-5 text-[#0bda6f]">
+<span class="material-symbols-outlined text-[100px]">show_chart</span>
+</div>
+</div>
+<!-- Bearish Card -->
+<div class="bg-card-light dark:bg-card-dark p-4 rounded-xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-8 h-8 rounded-full bg-[#fa6c38]/10 flex items-center justify-center text-[#fa6c38]">
+<span class="material-symbols-outlined text-lg">trending_down</span>
+</div>
+<span class="text-xs font-semibold text-text-secondary-light dark:text-text-secondary-dark uppercase">Bearish</span>
+</div>
+<h3 class="text-xl font-bold mt-2">TSLA</h3>
+<p class="text-[#fa6c38] font-bold text-lg">-2.1%</p>
+</div>
+<!-- Decorative bg graphic -->
+<div class="absolute -right-4 -bottom-4 opacity-10 dark:opacity-5 text-[#fa6c38]">
+<span class="material-symbols-outlined text-[100px]">waterfall_chart</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Spotlight (Commerce) -->
+<section class="px-5">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+<h2 class="text-lg font-bold">Most Bought Item</h2>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-white/5 flex flex-row">
+<div class="w-1/3 bg-gray-100 dark:bg-white/5 relative">
+<img alt="Modern over-ear headphones on a plain background" class="w-full h-full object-cover absolute inset-0" data-alt="Modern over-ear headphones on a plain background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCexO8yNNUAzqV6KQN59AvlwDZxCmVFSQ3w3nDc1MP2LtwTo_xTOSBe6ZNAkCo6TzoW944gi4QulNvV4VOtvRCsbHYO0qASRz-M4fLEa3qqWwud8xAS_rEKbMfXU4f_8cURffrDYP12ZX1bEKlzmcST5nBlKhEnxHgDEnAGdl01InYqWfmQiP4SCWSRzt_w9fgqpiQYmk5RkvfsCSHe-LWtnYBSO1kL0TbrDrX4UlH0yGCh-wYjhG02G9-SBum2-2TOV9UvrLEedeY"/>
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-center">
+<div class="flex items-start justify-between mb-1">
+<span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">Audio</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark font-medium">45k sold</span>
+</div>
+<h3 class="font-bold text-base leading-tight mb-1">Sony WH-1000XM5</h3>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark mb-3 line-clamp-2">Industry leading noise canceling with Auto NC Optimizer.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-bold text-lg">$348</span>
+<button class="bg-primary hover:bg-primary/90 text-white text-xs font-bold py-2 px-4 rounded-lg transition-colors">
+                                View
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Most Liked Story (Social) -->
+<section class="px-5">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-pink-500">favorite</span>
+<h2 class="text-lg font-bold">Most Liked Story</h2>
+</div>
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-lg group">
+<img alt="Cute golden retriever puppy looking at camera" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Cute golden retriever puppy looking at camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7r0WYKSg2D768oyqFXJjaYJha5jtbUSwFWhBgV1RLvqHxgwgQwYUJ01Xd4HNAAsKt3MAefb524z1_GnPdFnL3KTyeO7ryo-CfM2NrsD0Rsxz5ScCDfEQ6SCnOOIQGzqE3Uv6k2faKX3PrrPVmz74sCCL5qjcXhaIjZ7qHwnluUhhWxxIlJXmLbZEzOcncSPG7YGjRP7B_0ajeXOtcYfrQJW_l-Z-4VNnSSMmb8Z-I1uqTpNxmRIV4CWqRPAkfPBcE4ev-KpyWfck"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute top-3 right-3 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-white/10">
+<span class="material-symbols-outlined text-pink-500 text-sm fill-current" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-white text-xs font-bold">1.2M</span>
+</div>
+<div class="absolute bottom-0 left-0 p-4 w-full">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-6 h-6 rounded-full overflow-hidden border border-white">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="User avatar profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb4MN4Xh4DGCj1p95J0KhXRf36GfsjG1exUgegolVemfYDR5Wu092V0zkOyNLysY2fv_TFcA6rN9f9c4ZS78bnA-PwzfdV5TNBztwoofNUv4YhHCXSLVQsoBWl2CKw4L5VuABh0ZTaLOJx92ollMoPC-lm1B5ljzKw_NXFvXXxY7H6rOXyMd3rWDAHFnjVDE5NgHlj7qaUvFWTzJcEBCSaEL9Taib3MXn-52uIWcaZoQ2MW3Atg8VW_TIEOaLZaSfu4lYOX-xqQcQ"/>
+</div>
+<span class="text-white text-xs font-medium">@daily_goodnews</span>
+</div>
+<h3 class="text-white text-base font-bold leading-tight">The heartwarming rescue of a stranded seal captured on video ❤️</h3>
+</div>
+</div>
+</section>
+<!-- Celebrity of the Day -->
+<section class="px-5 pb-5">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500">star</span>
+<h2 class="text-lg font-bold">Celebrity of the Day</h2>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-4 rounded-xl shadow-sm border border-gray-100 dark:border-white/5 flex items-center gap-4">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-full overflow-hidden ring-2 ring-primary ring-offset-2 ring-offset-background-light dark:ring-offset-background-dark">
+<img alt="Portrait of a smiling woman with curly hair" class="w-full h-full object-cover" data-alt="Portrait of a smiling woman with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYvf0xwCx1SSsWY4_GmeFT7dpHjIHIeI37N0lMBTm2VYoTrFW04GAVR_h0-xxB05dCwbhruciY9cXCbzDdnzSgEugaWG47xl8ReY9mJmEqEEKkM7UKlEWlEXJD-_sNBF0To_NuURCrfmuY5sNTbDLxc9tzEheVUKC1twtG8j7U5DkRQ7O_eeSUAXTRMG-_iRu0J81ubzOBahdowlERKx7qIdur6kh3P6U8lzB6g83dujgGtVoT9JeMkZoMaeOsDeX3JKpVeC4AZj0"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded shadow-sm">
+                            #1
+                        </div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-lg font-bold truncate">Taylor Swift</h3>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark line-clamp-2">
+                            Trending for: <span class="text-text-primary-light dark:text-text-primary-dark font-medium">Surprise announcement of new album drop at midnight.</span>
+</p>
+</div>
+<button class="shrink-0 w-8 h-8 rounded-full bg-background-light dark:bg-white/10 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="bg-background-light dark:bg-[#1E1629] border-t border-gray-200 dark:border-white/5 px-6 py-3 flex justify-between items-center z-20 safe-area-bottom">
+<a href="homepage.html" class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-2xl fill-current" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<button class="flex flex-col items-center gap-1 text-text-secondary-light dark:text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">search</span>
+<span class="text-[10px] font-medium">Search</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-text-secondary-light dark:text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">bookmark</span>
+<span class="text-[10px] font-medium">Saved</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-text-secondary-light dark:text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</nav>
+</div>
+</body></html>

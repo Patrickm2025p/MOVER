@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Item Detail - Vintage Cyber-deck 2077</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2930d",
+                        "primary-dark": "#d47d06",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221b10",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    animation: {
+                        'gradient-xy': 'gradient-xy 6s ease infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-xy': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for gradients and glassmorphism */
+        .bg-mesh-gradient {
+            background-color: #231b10;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: rgba(35, 27, 16, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #f2930d, #ffcba4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .animated-border-gradient {
+            position: relative;
+            background: #221b10;
+            border-radius: 1.5rem;
+            z-index: 1;
+        }
+
+        .animated-border-gradient::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            z-index: -1;
+            background: linear-gradient(45deg, #f2930d, #ff00cc, #3333ff, #f2930d);
+            background-size: 400%;
+            border-radius: 1.6rem;
+            animation: gradient-xy 6s ease infinite;
+            filter: blur(8px);
+            opacity: 0.7;
+        }
+        
+        /* Smooth color transition for buttons */
+        .btn-smooth {
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        .btn-smooth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(242, 147, 13, 0.3);
+        }
+
+        /* Checkbox custom style for "like" interaction */
+        #like-toggle:checked ~ .trade-confirmation-form {
+            max-height: 500px;
+            opacity: 1;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .trade-confirmation-form {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-mesh-gradient min-h-screen font-display text-white selection:bg-primary selection:text-white overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 glass-panel border-b-0">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between gap-8">
+<!-- Logo -->
+<div class="flex items-center gap-3 text-white">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">token</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">TradeChat</h2>
+</div>
+<!-- Nav Links -->
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium" href="#">Trade</a>
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium" href="#">Chat</a>
+<a class="text-white/80 hover:text-primary transition-colors text-sm font-medium" href="#">Profile</a>
+</nav>
+<!-- Search & Profile -->
+<div class="flex items-center gap-6">
+<label class="hidden sm:flex flex-col min-w-40 h-10 w-64 group">
+<div class="flex w-full flex-1 items-stretch rounded-full bg-white/5 border border-white/10 group-focus-within:border-primary/50 transition-colors">
+<div class="text-white/40 flex items-center justify-center pl-3">
+<span class="material-symbols-outlined text-lg">search</span>
+</div>
+<input class="w-full bg-transparent border-none text-white placeholder:text-white/40 focus:ring-0 text-sm h-full" placeholder="Search items..."/>
+</div>
+</label>
+<div class="bg-cover bg-center rounded-full size-10 border-2 border-white/10" data-alt="User profile avatar showing a stylized digital face" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAi6wrdkBDwVTTk3M8EdLCR7dUQ1OSNYHQi2UVpLZWKFwqMc1x4rudbx3ehGVu2Cput89nVvZNnZOdLWkcpVWTmOjYpnfofnUe4ER6tdlGRm3cFOo5FeH8MQyUF8y6es7D3Z3jiDfwZyZa2lmDOIVbv5orUAzPREV46xoryzYDskajT_iyCGEoIjfkkEG1db2RZHt6xdOuEur6FBUCPIBH3KKf-Ub_UktHUIByylS2w48wQ8FsmMGlxBzQ_DFflcYWTr6TxzekZJQ0");'></div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-8">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 text-sm">
+<a class="text-primary hover:text-primary-dark transition-colors" href="#">Home</a>
+<span class="text-white/30">/</span>
+<a class="text-white/60 hover:text-white transition-colors" href="#">Marketplace</a>
+<span class="text-white/30">/</span>
+<span class="text-white font-medium">Vintage Cyber-deck 2077</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Image & Details -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Hero Image -->
+<div class="relative group w-full aspect-[16/10] rounded-xl overflow-hidden shadow-2xl shadow-black/50 border border-white/10">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Futuristic cyber deck device with glowing neon lights and worn metallic finish" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDiXZyMYAE4ScvDgC2Hi_qgwFzr3D2TRaWQugE6Bf8FPI4DpwbWGBTr6Sz0VNBt0AAbGWbWBqSUgcwc4q07MGDMsmFQXxJ7OS3bLoWaTGsX3b1YJyZi4kh4AsTWTlgn0PD1iukVtpWvYz_SvUz_ehdeeckWkFJPt3WVOumwGB8zga7tHz693Dis5R3Q6YcZ05RoA7XLi7vIBaoNL71oaIEvvUB9SjOPZ8SkRGI4UJ2kNbQLFuC-TPq8mIVsVeMAfHpTCMwkhT5Nmjg");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+</div>
+<div class="absolute bottom-0 left-0 p-6 w-full">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-3xl md:text-4xl font-bold text-white mb-1">Vintage Cyber-deck 2077</h1>
+<p class="text-primary font-mono text-lg tracking-wider">RARE • MINT CONDITION</p>
+</div>
+<div class="hidden md:block">
+<span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider border border-white/10">Verified Item</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="glass-panel p-6 rounded-xl">
+<h3 class="text-lg font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                        Item Description
+                    </h3>
+<p class="text-white/80 leading-relaxed mb-6 font-light">
+                        A pristine artifact from the early net era, featuring original neuro-circuitry and distinct titanium patina. This specific unit was recovered from the Neo-Tokyo archives and retains its original decryption keys. Ideally suited for serious collectors looking for authentic pre-crash hardware.
+                    </p>
+<button class="btn-smooth inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-black font-bold px-6 py-3 rounded-full text-sm">
+<span>Read Full History</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+<!-- Investment Opportunity Info -->
+<div class="glass-panel p-6 rounded-xl border-l-4 border-l-primary">
+<h3 class="text-lg font-bold mb-3 text-white">Why is this a good investment?</h3>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="flex gap-3">
+<div class="bg-primary/20 p-2 rounded-full h-fit text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<h4 class="font-bold text-sm text-white">Scarcity Value</h4>
+<p class="text-xs text-white/60 mt-1">Only 50 units confirmed remaining worldwide, driving demand up annually.</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="bg-pink-500/20 p-2 rounded-full h-fit text-pink-400">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<h4 class="font-bold text-sm text-white">Authenticity</h4>
+<p class="text-xs text-white/60 mt-1">Digital signature verification included, preventing forgery risks.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Charts & Actions -->
+<div class="lg:col-span-5 flex flex-col gap-6 sticky top-24">
+<!-- Price Card -->
+<div class="glass-panel p-6 rounded-xl">
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="text-white/60 text-sm font-medium mb-1">Current Market Price</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-bold text-white">$4,250.00</span>
+<span class="text-green-400 text-sm font-bold bg-green-400/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_drop_up</span> 15.2%
+                                </span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="size-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white/60">share</span>
+</button>
+<button class="size-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white/60">bookmark</span>
+</button>
+</div>
+</div>
+<!-- Chart -->
+<div class="w-full h-48 bg-white/5 rounded-lg p-4 relative overflow-hidden mb-4">
+<div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(#f2930d 1px, transparent 1px), linear-gradient(90deg, #f2930d 1px, transparent 1px); background-size: 20px 20px;">
+</div>
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 50">
+<!-- Gradient Fill -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#f2930d" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#f2930d" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0 40 Q 10 35, 20 38 T 40 20 T 60 25 T 80 10 T 100 5 V 50 H 0 Z" fill="url(#chartGradient)"></path>
+<path d="M0 40 Q 10 35, 20 38 T 40 20 T 60 25 T 80 10 T 100 5" fill="none" stroke="#f2930d" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<!-- Points -->
+<circle cx="20" cy="38" fill="#221b10" r="1.5" stroke="#f2930d" stroke-width="0.5"></circle>
+<circle cx="40" cy="20" fill="#221b10" r="1.5" stroke="#f2930d" stroke-width="0.5"></circle>
+<circle cx="80" cy="10" fill="#221b10" r="1.5" stroke="#f2930d" stroke-width="0.5"></circle>
+</svg>
+</div>
+<div class="flex justify-between text-xs text-white/40 font-mono px-1">
+<span>1D</span>
+<span>1W</span>
+<span>1M</span>
+<span class="text-primary font-bold">6M</span>
+<span>1Y</span>
+<span>ALL</span>
+</div>
+</div>
+<!-- Interaction Voting -->
+<div class="flex items-center justify-center gap-6 py-2">
+<!-- Using a hidden checkbox to toggle the form -->
+<input class="peer hidden" id="like-toggle" type="checkbox"/>
+<label class="cursor-pointer group flex flex-col items-center gap-2" for="like-toggle">
+<div class="size-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300 shadow-lg group-hover:shadow-primary/40 peer-checked:bg-primary peer-checked:border-primary">
+<span class="material-symbols-outlined text-3xl text-white/60 group-hover:text-black transition-colors">thumb_up</span>
+</div>
+<span class="text-xs font-medium text-white/60 group-hover:text-white uppercase tracking-wider">Like &amp; Trade</span>
+</label>
+<button class="group flex flex-col items-center gap-2">
+<div class="size-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-red-500/20 group-hover:border-red-500 transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-white/60 group-hover:text-red-500 transition-colors">thumb_down</span>
+</div>
+<span class="text-xs font-medium text-white/60 group-hover:text-white uppercase tracking-wider">Pass</span>
+</button>
+</div>
+<!-- Hidden Trade Form (Appears when Like is clicked) -->
+<div class="trade-confirmation-form w-full">
+<div class="animated-border-gradient p-[1px]">
+<div class="bg-background-dark rounded-[1.4rem] p-6 h-full relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-8xl text-primary">shopping_bag</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-1">Confirm Participation</h3>
+<p class="text-sm text-white/60 mb-6">You've liked this item. Secure your spot in the trade queue.</p>
+<form class="flex flex-col gap-4 relative z-10">
+<div class="space-y-1">
+<label class="text-xs font-medium text-white/80 ml-1">Bid Amount (USD)</label>
+<div class="flex items-center bg-white/5 rounded-xl border border-white/10 px-4 h-12 focus-within:border-primary transition-colors">
+<span class="text-white/40 mr-2">$</span>
+<input class="bg-transparent border-none text-white w-full focus:ring-0 font-mono" placeholder="4,250.00" type="number" value="4250.00"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-medium text-white/80 ml-1">Message to Seller</label>
+<textarea class="w-full bg-white/5 rounded-xl border border-white/10 px-4 py-3 text-white focus:ring-0 focus:border-primary transition-colors text-sm resize-none" placeholder="I'm interested in a quick trade..." rows="2"></textarea>
+</div>
+<button class="mt-2 btn-smooth w-full bg-gradient-to-r from-primary to-orange-400 text-black font-bold py-3.5 rounded-xl shadow-lg shadow-orange-500/20" type="button">
+                                    Submit Trade Request
+                                </button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Registration CTA (Bottom) -->
+<div class="mt-12 mb-8 relative">
+<div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-pink-600/20 blur-3xl -z-10 rounded-full"></div>
+<div class="animated-border-gradient p-[2px]">
+<div class="bg-[#1a140c]/90 backdrop-blur-xl rounded-[1.4rem] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex-1 space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-medium text-primary mb-2">
+<span class="animate-pulse w-2 h-2 rounded-full bg-primary"></span>
+                            New Traders Welcome
+                        </div>
+<h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight">
+                            Join the <span class="text-gradient">Future of Trading</span>
+</h2>
+<p class="text-white/60 text-lg max-w-xl">
+                            Create your account to track prices, build your collection, and trade instantly with zero fees for your first month.
+                        </p>
+</div>
+<form class="flex-1 w-full max-w-md bg-white/5 p-6 rounded-2xl border border-white/10 shadow-2xl">
+<div class="space-y-4">
+<div>
+<label class="sr-only">Email</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-white/40">mail</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border border-white/10 rounded-xl leading-5 bg-black/20 text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-colors" placeholder="Enter your email" type="email"/>
+</div>
+</div>
+<button class="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-xl text-black bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white transition-all transform hover:scale-[1.02]" type="button">
+                                Get Started Free
+                            </button>
+<p class="text-xs text-center text-white/40">
+                                By joining, you agree to our Terms of Service.
+                            </p>
+</div>
+</form>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Simple -->
+<footer class="border-t border-white/10 py-8 mt-8 bg-black/20">
+<div class="max-w-7xl mx-auto px-6 text-center text-white/40 text-sm">
+            © 2024 TradeChat Inc. All rights reserved.
+        </div>
+</footer>
+</body></html>

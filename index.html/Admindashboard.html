@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard - Trade &amp; Chat Platform</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "accent-pink": "#ec4899",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                        "card-dark": "#1e293b", // Slightly lighter than bg
+                        "card-darker": "#151e2e",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for sidebar if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white overflow-hidden h-screen flex relative">
+<!-- Atmospheric Gradient Background -->
+<div class="fixed inset-0 pointer-events-none z-0 opacity-20 dark:opacity-15 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-primary via-background-dark to-accent-pink"></div>
+<div class="fixed inset-0 pointer-events-none z-0 opacity-10 dark:opacity-10 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-accent-pink via-background-dark to-primary"></div>
+<!-- Sidebar -->
+<aside class="relative z-20 w-72 h-full flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#151e2e] transition-all duration-300">
+<!-- Logo Area -->
+<a href="homepage.html" class="p-6 flex items-center gap-3">
+<div class="size-10 rounded-xl bg-gradient-to-br from-primary to-accent-pink flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">grid_view</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-tight tracking-tight">MoverAdmin</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Trade & Chat Platform</p>
+</div>
+</a>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto px-4 py-2 flex flex-col gap-1 no-scrollbar">
+<p class="px-3 py-2 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-2">Overview</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-white dark:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<p class="px-3 py-2 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-4">Management</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">group</span>
+<span class="text-sm font-medium">Users &amp; Brokers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">gavel</span>
+<span class="text-sm font-medium">Auctions &amp; Items</span>
+</a>
+<p class="px-3 py-2 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-4">Moderation</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">chat_bubble</span>
+<div class="flex justify-between flex-1 items-center">
+<span class="text-sm font-medium">Chat Logs</span>
+<span class="bg-red-500/10 text-red-500 text-[10px] font-bold px-1.5 py-0.5 rounded">9+</span>
+</div>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">auto_stories</span>
+<span class="text-sm font-medium">Stories</span>
+</a>
+<p class="px-3 py-2 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-4">System</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium">Platform Settings</span>
+</a>
+</nav>
+<!-- User Profile -->
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-white dark:border-slate-700 shadow-sm" data-alt="Portrait of admin user in a suit" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDGnWNNho5aftM8FENdzNSWp7oYt6HOxALgO3Ida3fFLioZzxaghIveFUL_Saz7oPzicOhGciPMapzvcU8GtWb2mrFn9MBjWvtXcwR6zqLlJMk_CFhWpWCyYpfFZ9sjLPlf-bJr9qm8wen1EHSOsp3E8DgpPqxib17o8AnqwD6oPbXDqav6vdnoxxBgyNw_r6fn3BAnTQCa6tb0IYTGXXHqF5jEa2vmI-DEWIgWEo8ypJrJVeo_0MlzOhpusscNxLMkpzRkhe9OqY')"></div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Marcus Chen</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 truncate">Super Admin</p>
+</div>
+<span class="material-symbols-outlined text-slate-400">logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 flex flex-col h-full overflow-hidden">
+<!-- Header -->
+<header class="h-16 flex items-center justify-between px-8 py-4 bg-white/50 dark:bg-[#101622]/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+<!-- Search -->
+<div class="flex items-center w-full max-w-md">
+<div class="relative w-full">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-xl">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-slate-100 dark:bg-[#1e293b] border-none rounded-lg text-sm focus:ring-2 focus:ring-primary placeholder-slate-500 dark:text-white transition-all" placeholder="Search users, transactions, or logs..." type="text"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1e293b] rounded-lg transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-[#101622]"></span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1e293b] rounded-lg transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-primary text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition-colors shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>New Item</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8 scroll-smooth">
+<div class="max-w-[1600px] mx-auto space-y-8">
+<!-- Page Title & Controls -->
+<div class="flex flex-wrap items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Dashboard Overview</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Platform metrics and moderation queue for <span class="font-semibold text-primary">Today, Oct 24</span></p>
+</div>
+<div class="flex gap-2">
+<select class="h-10 pl-3 pr-8 bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium focus:ring-primary focus:border-primary">
+<option>Last 24 Hours</option>
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+<button class="h-10 px-4 bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Stat Card 1 -->
+<div class="p-6 rounded-xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">payments</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Volume</p>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="text-3xl font-bold text-slate-900 dark:text-white">$4.2M</span>
+<span class="text-sm font-medium text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-sm mr-0.5">trending_up</span> 12%
+                            </span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="p-6 rounded-xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-accent-pink">group</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Active Traders</p>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="text-3xl font-bold text-slate-900 dark:text-white">12,540</span>
+<span class="text-sm font-medium text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-sm mr-0.5">trending_up</span> 5%
+                            </span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="p-6 rounded-xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-amber-500">warning</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Open Disputes</p>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="text-3xl font-bold text-slate-900 dark:text-white">34</span>
+<span class="text-sm font-medium text-amber-500 bg-amber-500/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-sm mr-0.5">remove</span> 2%
+                            </span>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="p-6 rounded-xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-purple-500">verified</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Pending Approvals</p>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="text-3xl font-bold text-slate-900 dark:text-white">112</span>
+<span class="text-sm font-medium text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded flex items-center">
+<span class="material-symbols-outlined text-sm mr-0.5">trending_up</span> 8%
+                            </span>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Chart -->
+<div class="lg:col-span-2 p-6 rounded-xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Trading Volume</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Last 30 Days Performance</p>
+</div>
+<div class="flex gap-2">
+<span class="size-3 rounded-full bg-primary"></span>
+<span class="text-xs font-medium text-slate-500">Completed</span>
+<span class="size-3 rounded-full bg-slate-300 dark:bg-slate-600 ml-2"></span>
+<span class="text-xs font-medium text-slate-500">Projected</span>
+</div>
+</div>
+<!-- SVG Chart Replacement -->
+<div class="relative h-64 w-full">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 800 200">
+<!-- Gradient Definition -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0d59f2" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#0d59f2" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Area Path -->
+<path d="M0,150 C50,140 100,100 150,110 C200,120 250,60 300,70 C350,80 400,100 450,90 C500,80 550,40 600,50 C650,60 700,30 750,20 L800,40 L800,200 L0,200 Z" fill="url(#chartGradient)"></path>
+<!-- Line Path -->
+<path d="M0,150 C50,140 100,100 150,110 C200,120 250,60 300,70 C350,80 400,100 450,90 C500,80 550,40 600,50 C650,60 700,30 750,20 L800,40" fill="none" stroke="#0d59f2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+<!-- Y-Axis Labels -->
+<div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-slate-400 font-medium py-2">
+<span>$100k</span>
+<span>$50k</span>
+<span>$0</span>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-xs font-medium text-slate-400 px-4">
+<span>Week 1</span>
+<span>Week 2</span>
+<span>Week 3</span>
+<span>Week 4</span>
+</div>
+</div>
+<!-- Secondary Chart -->
+<div class="p-6 rounded-xl bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">User Channels</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-6">New user acquisition source</p>
+<div class="flex-1 flex items-end justify-between gap-4 px-2">
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-2 w-full group cursor-pointer">
+<div class="w-full bg-slate-100 dark:bg-slate-700 rounded-t-md relative h-32 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-accent-pink h-[65%] group-hover:bg-pink-400 transition-colors"></div>
+</div>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Social</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-2 w-full group cursor-pointer">
+<div class="w-full bg-slate-100 dark:bg-slate-700 rounded-t-md relative h-32 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary h-[85%] group-hover:bg-blue-400 transition-colors"></div>
+</div>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Organic</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex flex-col items-center gap-2 w-full group cursor-pointer">
+<div class="w-full bg-slate-100 dark:bg-slate-700 rounded-t-md relative h-32 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-purple-500 h-[45%] group-hover:bg-purple-400 transition-colors"></div>
+</div>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Referral</span>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-2 w-full group cursor-pointer">
+<div class="w-full bg-slate-100 dark:bg-slate-700 rounded-t-md relative h-32 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-amber-500 h-[30%] group-hover:bg-amber-400 transition-colors"></div>
+</div>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Ads</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Two Column Table Section -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<!-- Moderation Queue -->
+<div class="bg-white dark:bg-[#1e293b] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Moderation Queue</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Flagged content requiring review</p>
+</div>
+<button class="text-sm font-medium text-primary hover:text-blue-400">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-[#151e2e] text-xs uppercase text-slate-500 dark:text-slate-400 font-semibold">
+<tr>
+<th class="px-6 py-4">Content</th>
+<th class="px-6 py-4">Type</th>
+<th class="px-6 py-4">Reason</th>
+<th class="px-6 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center shrink-0" data-alt="Red Nike shoes auction item" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9y3eTd3XGceUE3FLjdDkP0jZsqvIm-m6FEdHQy-S5k4wN4kQVYHZihw0WLBr6BMUXK-JDHe6UURM810n4OBLbBecHmc4CLxMIUvDPmPL-gW_VQINyKDAxxdA-EzFGZLbOXeHInXTJREitfz5l9xbQb3LN40-CD2SJVfjByqyqz0jMm-7VffoS1SEUMlrwWrndLyXrhOyiEuxdE3e7EgoTXU-ezh8IgOCUfGjX4OzriJmBWkDixyHb3Z4NVSrz1f8TJ_AuXCUmUik')"></div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white line-clamp-1">Limited Ed. Sneakers</p>
+<p class="text-xs text-slate-500">ID: #9821</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                                                Auction
+                                            </span>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">Counterfeit suspicion</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-green-500 hover:bg-green-500/10 rounded transition-colors" title="Approve">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+<button class="p-1.5 text-red-500 hover:bg-red-500/10 rounded transition-colors" title="Ban">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center shrink-0 text-slate-500">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white">User @cryptokid</p>
+<p class="text-xs text-slate-500">"DM me for off-platf..."</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-500/10 text-purple-500 border border-purple-500/20">
+                                                Chat
+                                            </span>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">Scam attempt</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-green-500 hover:bg-green-500/10 rounded transition-colors" title="Approve">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+<button class="p-1.5 text-red-500 hover:bg-red-500/10 rounded transition-colors" title="Ban">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center shrink-0" data-alt="Smart Watch product image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZkionZWLdOoUBZFEP3rQtJa9oPWQ80CSmQbKtfz9MXbyHujiGolda7EiNBgWnqXBtEeQfGh9UgOQ5raPJL_w0BF0rmfZzl_TxmvVvB3eU1brzVqLHOgyXlRikKieCUYpaarOKSJp-1-JPvd6Ma3wOoutksKjARqmciM0CKpQ2ORRx_xbje-RwD3C9YvS9e269xPtbVthHv1ngpkvQmbuVO6PvLDmMvnXRwNAzUyeeP9asWsMuyCzPLu-65T_NdlGVhcWR7Cgbyf0')"></div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white line-clamp-1">Galaxy Watch 4</p>
+<p class="text-xs text-slate-500">ID: #9932</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                                                Auction
+                                            </span>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">Inappropriate Image</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-green-500 hover:bg-green-500/10 rounded transition-colors" title="Approve">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</button>
+<button class="p-1.5 text-red-500 hover:bg-red-500/10 rounded transition-colors" title="Ban">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Recent Signups -->
+<div class="bg-white dark:bg-[#1e293b] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Recent Registrations</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">New users joined today</p>
+</div>
+<button class="text-sm font-medium text-primary hover:text-blue-400">Manage Users</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-[#151e2e] text-xs uppercase text-slate-500 dark:text-slate-400 font-semibold">
+<tr>
+<th class="px-6 py-4">User</th>
+<th class="px-6 py-4">Role</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-white text-xs font-bold">
+                                                    JS
+                                                </div>
+<p class="font-medium text-slate-900 dark:text-white">John Smith</p>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">Broker</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold bg-green-500/10 text-green-500">
+<span class="size-1.5 rounded-full bg-green-500"></span> Active
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">2 min ago</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-gradient-to-tr from-blue-400 to-indigo-500 flex items-center justify-center text-white text-xs font-bold">
+                                                    AL
+                                                </div>
+<p class="font-medium text-slate-900 dark:text-white">Alice Lee</p>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">Visitor</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold bg-amber-500/10 text-amber-500">
+<span class="size-1.5 rounded-full bg-amber-500"></span> Pending
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">15 min ago</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-gradient-to-tr from-pink-400 to-rose-500 flex items-center justify-center text-white text-xs font-bold">
+                                                    MK
+                                                </div>
+<p class="font-medium text-slate-900 dark:text-white">Mike K.</p>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">Broker</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold bg-green-500/10 text-green-500">
+<span class="size-1.5 rounded-full bg-green-500"></span> Active
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">1 hour ago</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-700 flex items-center justify-center text-white text-xs font-bold">
+                                                    ?
+                                                </div>
+<p class="font-medium text-slate-900 dark:text-white">Guest_992</p>
+</div>
+</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400">Visitor</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold bg-slate-500/10 text-slate-500">
+<span class="size-1.5 rounded-full bg-slate-500"></span> Offline
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">3 hours ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

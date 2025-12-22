@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StreamFlow - User Content Feed</title>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2930d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221b10",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for glass look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2); 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3); 
+        }
+        
+        .glass-panel {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(40, 40, 40, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(60, 60, 60, 0.5);
+            transform: translateY(-2px);
+            border-color: rgba(242, 147, 13, 0.3);
+        }
+
+        .bg-gradient-main {
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+    </style>
+</head>
+<body class="font-display antialiased text-white selection:bg-primary selection:text-white h-screen overflow-hidden">
+<!-- Main Background -->
+<div class="fixed inset-0 bg-gradient-main z-[-1]"></div>
+<!-- App Container -->
+<div class="flex flex-col h-full w-full">
+<!-- Top Navigation Bar -->
+<header class="w-full glass-panel z-50 sticky top-0 px-6 py-4 flex items-center justify-between border-b-0 shadow-lg">
+<div class="flex items-center gap-12">
+<!-- Logo -->
+<div class="flex items-center gap-3 text-white">
+<div class="size-8 text-primary bg-white/10 flex items-center justify-center p-0">
+<img src="../logo.webp" alt="logo" class="w-full h-full object-contain">
+</div>
+</div>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-white/70 text-sm font-medium hover:text-white transition-colors" href="homepage.html">Homepage</a>
+<a class="text-white text-sm font-semibold hover:text-primary transition-colors border-b-2 border-primary pb-0.5" href="#">Social</a>
+<a class="text-white/70 text-sm font-medium hover:text-white transition-colors" href="#">Feed</a>
+<a class="text-white/70 text-sm font-medium hover:text-white transition-colors" href="#">Analytics</a>
+</nav>
+</div>
+<!-- Search and Actions -->
+<div class="flex items-center gap-6">
+<label class="hidden lg:flex items-center relative min-w-64 h-10 group">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-white/50 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="block w-full h-full pl-10 pr-4 py-2 bg-black/20 border border-white/10 rounded-full text-sm text-white placeholder-white/40 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all" placeholder="Search items, collections..." type="text"/>
+</label>
+<div class="flex items-center gap-4">
+<button class="size-10 flex items-center justify-center rounded-full bg-black/20 hover:bg-white/10 text-white transition-colors relative">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full ring-2 ring-black/20"></span>
+</button>
+<button class="hidden sm:flex h-10 px-6 items-center justify-center rounded-full bg-primary hover:bg-primary/90 text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/20 transition-all transform active:scale-95">
+<span>Login</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<div class="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 items-start gap-6 px-4 py-6 sm:px-6">
+<!-- Left Sidebar (Navigation) -->
+<aside class="hidden lg:flex w-64 shrink-0 flex-col gap-6 sticky top-24">
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 rounded-xl px-4 py-3 text-white/60 hover:bg-white/5 hover:text-white transition-colors" href="homepage.html">
+<span class="material-symbols-outlined">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center gap-4 rounded-xl px-4 py-3 text-white/60 hover:bg-white/5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-medium">Explore</span>
+</a>
+<a class="flex items-center gap-4 rounded-xl px-4 py-3 text-white/60 hover:bg-white/5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-medium">Trending</span>
+</a>
+<a class="flex items-center gap-4 rounded-xl px-4 py-3 text-white/60 hover:bg-white/5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">subscriptions</span>
+<span class="font-medium">Subscriptions</span>
+</a>
+</nav>
+<div class="h-px w-full bg-[#2c4823]"></div>
+<div class="flex flex-col gap-4">
+<h3 class="px-4 text-xs font-bold uppercase tracking-wider text-white/60">Your Library</h3>
+<a class="flex items-center gap-4 rounded-xl px-4 py-2 text-white/60 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="text-sm font-medium">History</span>
+</a>
+<a class="flex items-center gap-4 rounded-xl px-4 py-2 text-white/60 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span>
+<span class="text-sm font-medium">Liked Videos</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Feed -->
+<main class="flex min-w-0 flex-1 flex-col gap-8 max-w-2xl mx-auto w-full">
+<!-- Feed Item 1: Video -->
+<article class="flex flex-col gap-0 rounded-3xl glass-card overflow-hidden shadow-lg">
+<!-- Profile Header -->
+<div class="flex items-center justify-between px-5 py-4">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-full bg-cover bg-center border border-primary/30" data-alt="Profile picture of CreativeMind" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBsgsAyS7-gMOKTOLudZNzrKins1Zx8hJcU2tuyR60z3saal7R9bW_3Hlx7O4Euy6qWWckPph5nfiZp5_B2ZZHoxs5p0-ohEKXPclVDzwcz7QSM7vpoCJCVwbRhZV60LnkmgNV4_YViwcq85uD-7WMglDX-emLs5aRVTELsBIwUSY6bf0CfuysFci0we9-3OvN6jdhcZ0YpP2zYEtkW0-VUjGsTTPWCAEDnCB26VB7AYI9Gy8uuC8E8CY_RWFMMVIGC5IVLfByM6-A");'></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="text-base font-bold text-white">@CreativeMind</span>
+<span class="material-symbols-outlined fill text-primary" style="font-size: 16px;">verified</span>
+</div>
+<span class="text-xs text-white/60">2 hours ago</span>
+</div>
+</div>
+<button class="text-white/60 hover:text-white">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Description -->
+<div class="px-5 pb-3">
+<p class="text-sm text-gray-200 leading-relaxed">Exploring the hidden waterfalls of Iceland! 🇮🇸✨ The journey was tough but absolutely worth every step. <span class="text-primary hover:underline cursor-pointer">#travel</span> <span class="text-primary hover:underline cursor-pointer">#nature</span></p>
+</div>
+<!-- Media (Video Player Style) -->
+<div class="relative aspect-video w-full bg-black group cursor-pointer">
+<!-- Thumbnail -->
+<div class="absolute inset-0 bg-cover bg-center opacity-90 transition-opacity group-hover:opacity-100" data-alt="Wide landscape shot of a majestic waterfall in Iceland with green mossy cliffs" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBau1LX6J6MGOfc5lZV91wUOxnDPfrmp9x20zq8_JzH2BRU1gAc58WxGdVd5lbwQnnD3yCsFjI9s9ErJ9A6R6kdYuFWX58xq7Vxh1WK2-IsPGYC4yuo2mTiitgmmFi_rnDQ4ky7z4P7IQ8fOK3cBPu46M_Wsia4qLvOjHqONFwHdVWyekAy3EddRiaaLsGIStGErdsYcaxSprHjR8TSovJ3uGxerJdi5RST_OLs4eIUwRniU9lJFmg5iVi7UZFaOjfJ7RNupoLA72o");'>
+<!-- Gradient Overlay (User Request) -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+</div>
+<!-- Play Button -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="flex size-16 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-transform group-hover:scale-110 border border-white/20">
+<span class="material-symbols-outlined fill" style="font-size: 32px;">play_arrow</span>
+</div>
+</div>
+<!-- Video Controls Overlay -->
+<div class="absolute bottom-0 left-0 right-0 px-4 py-3">
+<div class="flex items-center gap-3">
+<span class="text-xs font-medium text-white">0:37</span>
+<div class="h-1 flex-1 rounded-full bg-white/30">
+<div class="h-full w-1/3 rounded-full bg-primary relative">
+<div class="absolute -right-1.5 -top-1.5 size-4 rounded-full bg-white shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<span class="text-xs font-medium text-white">2:23</span>
+</div>
+</div>
+</div>
+<!-- Reaction Bar -->
+<div class="flex items-center justify-between border-t border-white/10 bg-black/20 px-2 py-2">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/5 cursor-default transition-colors group" title="Likes">
+<span class="material-symbols-outlined text-white/60 group-hover:text-pink-500 transition-colors">favorite</span>
+<span class="text-sm font-bold text-white/60 group-hover:text-pink-500">1.2k</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/5 cursor-default transition-colors group" title="Dislikes">
+<span class="material-symbols-outlined text-white/60 group-hover:text-orange-400 transition-colors">thumb_down</span>
+<span class="text-sm font-bold text-white/60 group-hover:text-orange-400">45</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/5 cursor-default transition-colors group" title="Comments">
+<span class="material-symbols-outlined text-white/60 group-hover:text-primary transition-colors">chat_bubble</span>
+<span class="text-sm font-bold text-white/60 group-hover:text-primary">30</span>
+</div>
+</div>
+<div class="px-3">
+<span class="material-symbols-outlined text-white/60 hover:text-white cursor-pointer">share</span>
+</div>
+</div>
+</article>
+<!-- Feed Item 2: Image Post -->
+<article class="flex flex-col gap-0 rounded-3xl glass-card overflow-hidden shadow-lg">
+<!-- Profile Header -->
+<div class="flex items-center justify-between px-5 py-4">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-full bg-cover bg-center border-2 border-transparent bg-gradient-to-tr from-orange-400 to-pink-600 p-[2px]" data-alt="Profile border gradient">
+<div class="h-full w-full rounded-full bg-secondary-dark bg-cover bg-center" data-alt="Profile picture of ArtisticSoul" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCgQmYmGsUjiKN7_3SmlPSFedZKCSQBveQ0nKM-Wu0mlM_XDXQQQiJq1W4M_StLaGPoQCMckGJJd6zvmHX2Rmzq1FItdbHRTXmJtQAxV8jaA1xOszigA06_eYO6lpfxHe6f9p1RixiwoPMPS56VAfqfR4B7pvq__h2co2zc5Ve9lcrTDmh1MBZhhxZVKP9Qbs11tzEcvgu5GKRiSnr51xlkeR61h1MeBBo9sXFvuiu-n7Ovasr8lPBXbRYrr5HidWHFOojkJFfmyoc");'></div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="text-base font-bold text-white">@ArtisticSoul</span>
+</div>
+<span class="text-xs text-white/60">5 hours ago</span>
+</div>
+</div>
+<button class="text-white/60 hover:text-white">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Description -->
+<div class="px-5 pb-3">
+<p class="text-sm text-gray-200">Neon nights in Tokyo. working on a new cyberpunk series. What do you think? 🌃👾</p>
+</div>
+<!-- Media (Image) -->
+<div class="relative w-full bg-black">
+<img alt="Cyberpunk style street photography of Tokyo at night with neon lights and rain" class="w-full h-auto object-cover max-h-[600px]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgckZg4bibtkV-Rl4iukGc2y18-AKTW3PoMkkFcOVCY0njR-t0K-EsKR6db1U6sZZ1COSTTBBUft5QElGX22B49AjvuchJDpx8NnSfDJ75HSKdEha3hGq3U05vVLgoDnSgf0LXOt639pV_Oo4vk0hBDrfW7nd9v8CRxtFvheDTDEJMuCzZdQbZS_KKOfxPfNH6gfi9x0tDbSQAykN9vFvKkVap9TmV4F1fSwkUsGz1mQAHCP8fAvAPJqomZHUu_0wyHbX1vlkktOA"/>
+</div>
+<!-- Reaction Bar -->
+<div class="flex items-center justify-between border-t border-white/10 bg-black/20 px-2 py-2">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/5 cursor-default transition-colors group">
+<span class="material-symbols-outlined text-white/60 group-hover:text-pink-500 transition-colors">favorite</span>
+<span class="text-sm font-bold text-white/60 group-hover:text-pink-500">850</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/5 cursor-default transition-colors group">
+<span class="material-symbols-outlined text-white/60 group-hover:text-orange-400 transition-colors">thumb_down</span>
+<span class="text-sm font-bold text-white/60 group-hover:text-orange-400">10</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-white/5 cursor-default transition-colors group">
+<span class="material-symbols-outlined text-white/60 group-hover:text-primary transition-colors">chat_bubble</span>
+<span class="text-sm font-bold text-white/60 group-hover:text-primary">12</span>
+</div>
+</div>
+<div class="px-3">
+<span class="material-symbols-outlined text-white/60 hover:text-white cursor-pointer">share</span>
+</div>
+</div>
+</article>
+<!-- Loading Spinner -->
+<div class="flex justify-center py-6">
+<div class="size-8 animate-spin rounded-full border-4 border-white/10 border-t-primary"></div>
+</div>
+</main>
+<!-- Right Sidebar (Trending/Suggestions) -->
+<aside class="hidden xl:flex w-80 shrink-0 flex-col gap-6 sticky top-24">
+<!-- Trending Card -->
+<div class="flex flex-col rounded-3xl bg-secondary-dark border border-white/10 p-5">
+<h3 class="mb-4 text-lg font-bold text-white">Trending Now</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex flex-col">
+<span class="text-xs text-white/60">Trending in Art</span>
+<span class="font-bold text-white group-hover:text-primary transition-colors">#Cyberpunk2077</span>
+<span class="text-xs text-gray-400">54.2k posts</span>
+</div>
+<span class="material-symbols-outlined text-white/60">more_horiz</span>
+</div>
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex flex-col">
+<span class="text-xs text-white/60">Trending in Travel</span>
+<span class="font-bold text-white group-hover:text-primary transition-colors">#IcelandAdventure</span>
+<span class="text-xs text-gray-400">12.5k posts</span>
+</div>
+<span class="material-symbols-outlined text-white/60">more_horiz</span>
+</div>
+<div class="flex items-center justify-between group cursor-pointer">
+<div class="flex flex-col">
+<span class="text-xs text-white/60">Viral</span>
+<span class="font-bold text-white group-hover:text-primary transition-colors">#MorningCoffee</span>
+<span class="text-xs text-gray-400">8.9k posts</span>
+</div>
+<span class="material-symbols-outlined text-white/60">more_horiz</span>
+</div>
+</div>
+<button class="mt-4 w-full py-2 text-sm font-bold text-primary hover:text-white transition-colors text-left">
+                    Show more
+                </button>
+</div>
+<!-- Suggested Creators -->
+<div class="flex flex-col rounded-3xl bg-secondary-dark border border-white/10 p-5">
+<h3 class="mb-4 text-lg font-bold text-white">Who to follow</h3>
+<div class="flex flex-col gap-4">
+<!-- User 1 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Portrait of a user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAUTqWaBYAbRcmPJUIQ0gbhxaOgAtBgfl6YZ_YlfmOob53uiG15t5isZmK5a9fqjL9X3cXsF6qLJQ_KtcavG3Yfy4xSD8l1LbKua_sTaTAn31fd1cS1egi2OGYYdhRnUJP6HxeYR4O6oTwoVRK97BnuPjATO8uk2lj-AomqPX2PrQegUIHTVVdc0srIkwSU7rK-u2AtTTgWbMPaA8Gg1hMbRp5G5mF4VV817ZU-YVBfM45tUBdSqcbdPfaNAgtU9uNGcmCNOv9GhP0");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white hover:underline cursor-pointer">Dave Builds</span>
+<span class="text-xs text-white/60">@dave_maker</span>
+</div>
+</div>
+<button class="rounded-full bg-white px-4 py-1.5 text-xs font-bold text-black hover:bg-gray-200 transition-colors">Follow</button>
+</div>
+<!-- User 2 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Portrait of a female user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDKHjV5-2dq56Wlj0fpm9-QQi7z-Oyp9wbmUdUxsdl6VysBn-nYMcUUNZu92UObdL-vI77WBcn8y-B4k3cJ-GSdTLUaXSRnfkb2vAyQC9jqQJfmXey1l9tElgerLfTBCwNewThWnyteSRKHr6KJ4PnXbO_6k3cBMtKShUV8JmDLhps8Dmp7QLw4xixuuQmKqMekLmoHG6pL-5denVsaTtOI8hpN2DIRmEqPrYWBQCWktPN3oevdauq8TdueC_WoQhBaJqJ_n-o8dd4");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white hover:underline cursor-pointer">Sarah Vlogs</span>
+<span class="text-xs text-white/60">@sarah_v</span>
+</div>
+</div>
+<button class="rounded-full border border-white/10 px-4 py-1.5 text-xs font-bold text-white hover:border-primary hover:text-primary transition-colors">Follow</button>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<div class="flex flex-wrap gap-x-4 gap-y-2 px-2">
+<a class="text-xs text-white/60 hover:underline" href="#">Terms of Service</a>
+<a class="text-xs text-white/60 hover:underline" href="#">Privacy Policy</a>
+<a class="text-xs text-white/60 hover:underline" href="#">Cookie Policy</a>
+<a class="text-xs text-white/60 hover:underline" href="#">Accessibility</a>
+<p class="text-xs text-[#2c4823] w-full mt-2">© 2024 StreamFlow, Inc.</p>
+</div>
+</aside>
+</div>
+</body></html>

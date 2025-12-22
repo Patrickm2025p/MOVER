@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TradeHub - Item Listing</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2930d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221b10",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for glass look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2); 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3); 
+        }
+        
+        .glass-panel {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(40, 40, 40, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(60, 60, 60, 0.5);
+            transform: translateY(-2px);
+            border-color: rgba(242, 147, 13, 0.3);
+        }
+
+        .bg-gradient-main {
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+    </style>
+</head>
+<body class="font-display antialiased text-white selection:bg-primary selection:text-white h-screen overflow-hidden">
+<!-- Main Background -->
+<div class="fixed inset-0 bg-gradient-main z-[-1]"></div>
+<!-- App Container -->
+<div class="flex flex-col h-full w-full">
+<!-- Top Navigation Bar -->
+<header class="w-full glass-panel z-50 sticky top-0 px-6 py-4 flex items-center justify-between border-b-0 shadow-lg">
+<div class="flex items-center gap-12">
+<!-- Logo -->
+<div class="flex items-center gap-3 text-white">
+<div class="size-8 text-primary bg-white/10 flex items-center justify-center p-0">
+<img src="../logo.webp" alt="logo" class="w-full h-full object-contain">
+</div>
+</div>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-white text-sm font-semibold hover:text-primary transition-colors border-b-2 border-primary pb-0.5" href="#">Homepage</a>
+<a class="text-white/70 text-sm font-medium hover:text-white transition-colors" href="social.html">Social</a>
+<a class="text-white/70 text-sm font-medium hover:text-white transition-colors" href="trendings.html">Trendings</a>
+<a class="text-white/70 text-sm font-medium hover:text-white transition-colors" href="feed.html">Feed</a>
+<a class="text-white/70 text-sm font-medium hover:text-white transition-colors" href="#">Analytics</a>
+</nav>
+</div>
+<!-- Search and Actions -->
+<div class="flex items-center gap-6">
+<label class="hidden lg:flex items-center relative min-w-64 h-10 group">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-white/50 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="block w-full h-full pl-10 pr-4 py-2 bg-black/20 border border-white/10 rounded-full text-sm text-white placeholder-white/40 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all" placeholder="Search items, collections..." type="text"/>
+</label>
+<div class="flex items-center gap-4">
+<button class="size-10 flex items-center justify-center rounded-full bg-black/20 hover:bg-white/10 text-white transition-colors relative">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full ring-2 ring-black/20"></span>
+</button>
+<button class="hidden sm:flex h-10 px-6 items-center justify-center rounded-full bg-primary hover:bg-primary/90 text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/20 transition-all transform active:scale-95">
+<span>Login</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Side: Market Content -->
+<main class="flex-1 overflow-y-auto p-6 lg:p-10 scroll-smooth">
+<div class="max-w-7xl mx-auto flex flex-col gap-10 pb-20">
+<!-- Stats Section -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="glass-card rounded-xl p-5 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2 text-white/60 text-sm font-medium">
+<span class="material-symbols-outlined text-[18px] text-[#f7931a]">currency_bitcoin</span>
+<span>Bitcoin</span>
+</div>
+<span class="bg-[#0bda19]/20 text-[#0bda19] text-xs font-bold px-2 py-0.5 rounded-full">+5.2%</span>
+</div>
+<p class="text-2xl font-bold text-white tracking-tight">$43,200</p>
+<div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-[#0bda19] w-[65%] rounded-full"></div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-5 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2 text-white/60 text-sm font-medium">
+<span class="material-symbols-outlined text-[18px] text-[#627eea]">token</span>
+<span>Ethereum</span>
+</div>
+<span class="bg-[#0bda19]/20 text-[#0bda19] text-xs font-bold px-2 py-0.5 rounded-full">+1.8%</span>
+</div>
+<p class="text-2xl font-bold text-white tracking-tight">$2,300</p>
+<div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-[#0bda19] w-[45%] rounded-full"></div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-5 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2 text-white/60 text-sm font-medium">
+<span class="material-symbols-outlined text-[18px] text-[#00ffa3]">keyboard_command_key</span>
+<span>Solana</span>
+</div>
+<span class="bg-[#fa3f38]/20 text-[#fa3f38] text-xs font-bold px-2 py-0.5 rounded-full">-0.5%</span>
+</div>
+<p class="text-2xl font-bold text-white tracking-tight">$98.50</p>
+<div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-[#fa3f38] w-[30%] rounded-full"></div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-5 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2 text-white/60 text-sm font-medium">
+<span class="material-symbols-outlined text-[18px] text-primary">diamond</span>
+<span>NFT Index</span>
+</div>
+<span class="bg-[#0bda19]/20 text-[#0bda19] text-xs font-bold px-2 py-0.5 rounded-full">+12.4%</span>
+</div>
+<p class="text-2xl font-bold text-white tracking-tight">1,024 pts</p>
+<div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-[#0bda19] w-[85%] rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Featured Carousel -->
+<section>
+<div class="flex items-center justify-between mb-6 px-1">
+<h3 class="text-2xl font-bold text-white">Trending Collections</h3>
+<div class="flex gap-2">
+<button class="size-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+</button>
+<button class="size-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-6 snap-x [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<!-- Card 1 -->
+<div class="min-w-[280px] snap-center glass-card rounded-2xl p-3 flex flex-col gap-4 group cursor-pointer">
+<div class="w-full aspect-square rounded-xl overflow-hidden relative">
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2 py-1 rounded-full text-xs font-bold text-white flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-[14px] text-primary">local_fire_department</span>
+                                        HOT
+                                    </div>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Abstract 3D colorful geometric shapes floating" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCU6z02B6CPV-Zs2uTLKOiek-kHmHGQ_hkgvaLhqU-Ht0uN9NUIwgPJ05l3AoazrBxAdIi81IKxnh0GrWjUg_r4Kluf1RnLoFRiTaW3tQNWTwTLY2LGlh3CxXF_duqbV-TsYnyochZzbZfQpHsjEx-Gjie5tpy8cPMG4GroNOQF6ahYy6SLvian0ZIYmX2rmzKF22zzsaZ-j1lp662p8sjRmdR3V0QmPPSIBwuY7whl6xLbPIYVRqOfvwX-MVQj2H2KrUR64WhOnEI');"></div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="text-lg font-bold text-white mb-1">CyberPunk Sneakers</h4>
+<div class="flex justify-between items-center mb-3">
+<span class="text-white/60 text-sm">Floor: <span class="text-white font-medium">0.45 ETH</span></span>
+<span class="text-[#0bda19] text-xs font-bold">+12%</span>
+</div>
+<button class="w-full h-9 rounded-full bg-white/10 hover:bg-primary hover:text-white text-white/90 text-sm font-bold transition-all flex items-center justify-center">
+                                        View Collection
+                                    </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[280px] snap-center glass-card rounded-2xl p-3 flex flex-col gap-4 group cursor-pointer">
+<div class="w-full aspect-square rounded-xl overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Retro game console in neon lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuChvECLOvQ3-q1FOd71VPSVUPQUXrOZ7e_o_Yx9dGkrbFqXl0KjsFVm2W6xKtCNS1MLnA_RnbnQsYBk1QMqsXmN8cSgGxLAMKKc0IhLxQnaSfvkt5BPt_DGrLpFM8oMQVgszTtGIJaFi9vep_2e1tvBZTtyrfJu1mrOvtSvYVLSjUN34Y_qEIlM6Iad2wCfkclAL9ElXE5I6-hqC4IThGXQB-0k14_GMPV4uJxBJmOK6sQ8eQEWeInryvad6HuCdigqFSNNppfyOfw');"></div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="text-lg font-bold text-white mb-1">Retro Console</h4>
+<div class="flex justify-between items-center mb-3">
+<span class="text-white/60 text-sm">Floor: <span class="text-white font-medium">1.2 SOL</span></span>
+<span class="text-[#0bda19] text-xs font-bold">+5%</span>
+</div>
+<button class="w-full h-9 rounded-full bg-white/10 hover:bg-primary hover:text-white text-white/90 text-sm font-bold transition-all flex items-center justify-center">
+                                        View Collection
+                                    </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[280px] snap-center glass-card rounded-2xl p-3 flex flex-col gap-4 group cursor-pointer">
+<div class="w-full aspect-square rounded-xl overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Abstract fluid art with blue and purple oil paint" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtFUieBtbDy1OJwAMvMNj2B0qiUjx7pX9K7J29-WpAXeNDE_hW9uqvWQXSPQrDC5A8rulUmXeLnUVM4UO9Gx3ePVYPwGedgvdpUUdt0lATmBhULkMLpaA2IHgzBZ2-8gKjWEQAUMDJi_JNTmVU8fyzOg_Kf5HQvSvMZ2YWdV3oTBd4oCsdXWpJS6cZ7Wz0Xou-AZLGm9-04XPrpfyyXTXvnXtCKZAPf5YDKc9A05tNc23FcH2pwK85g9gomXrQt9w-ywQNG--SwMI');"></div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="text-lg font-bold text-white mb-1">Liquid Dreams</h4>
+<div class="flex justify-between items-center mb-3">
+<span class="text-white/60 text-sm">Floor: <span class="text-white font-medium">0.8 ETH</span></span>
+<span class="text-[#fa3f38] text-xs font-bold">-2%</span>
+</div>
+<button class="w-full h-9 rounded-full bg-white/10 hover:bg-primary hover:text-white text-white/90 text-sm font-bold transition-all flex items-center justify-center">
+                                        View Collection
+                                    </button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="min-w-[280px] snap-center glass-card rounded-2xl p-3 flex flex-col gap-4 group cursor-pointer">
+<div class="w-full aspect-square rounded-xl overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500" data-alt="Vintage technology electronics parts close up" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYmqA5YDtkfsDUmjhWnekJSp-Tgyeat47JefkmPMQ7l1QnMN4XAXHOkxrm9W2HAmuUpf8FZk7FTUQujdh8fEO1NW6QlkMVck6EtGUk6Zb0LGyZgq0ya8tW7JR6TcB9gpvHbkfSXoAMfL2hQ2W6LEzedBhjN9cdWmq58sFulU4rBazgISmJ81oqmsbZoGm64O3DKahE2ahcKAUfLdK7cIzA6M3ivP-88E9LvwlYN0OaDnVUvT1NF51LCkbM9kYjWtLLJcDlZ_colhc');"></div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="text-lg font-bold text-white mb-1">Tech Relics</h4>
+<div class="flex justify-between items-center mb-3">
+<span class="text-white/60 text-sm">Floor: <span class="text-white font-medium">500 MATIC</span></span>
+<span class="text-[#0bda19] text-xs font-bold">+8%</span>
+</div>
+<button class="w-full h-9 rounded-full bg-white/10 hover:bg-primary hover:text-white text-white/90 text-sm font-bold transition-all flex items-center justify-center">
+                                        View Collection
+                                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Market Grid -->
+<section>
+<div class="flex items-center justify-between mb-6 px-1">
+<h3 class="text-2xl font-bold text-white">Live Market</h3>
+<div class="flex items-center gap-2 bg-black/20 rounded-full p-1">
+<button class="px-4 py-1.5 rounded-full bg-white/10 text-white text-sm font-medium">All</button>
+<button class="px-4 py-1.5 rounded-full hover:bg-white/5 text-white/60 text-sm font-medium transition-colors">Art</button>
+<button class="px-4 py-1.5 rounded-full hover:bg-white/5 text-white/60 text-sm font-medium transition-colors">Gaming</button>
+<button class="px-4 py-1.5 rounded-full hover:bg-white/5 text-white/60 text-sm font-medium transition-colors">Utility</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+<!-- Item 1 -->
+<div class="glass-card rounded-xl p-4 flex items-center gap-4 hover:border-primary/50 cursor-pointer group">
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0" data-alt="Computer monitor displaying code in dark room" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_AejgFSbxA5_SCA70ckd_X2-eBBOw2lallc1EgvBVVcAOUmzGbzViI2trn776qO5wYrhmI4oqqM1OFOLF3SZssDbq6qpVvUMnZYw9DO_uLhaOA4RGr_1_yXNgrlbInbfl97yrWkIoYHc_MN-wyTG-Oy3JkocSvzXn4rmlPiL_CEEeo-Y1M7Z_fs9J3T6ll18_iYdMLxLgZSM0jnUIXYcW6GgGImJbkb6vBe_cpa9x-_C10tB6_TSpWqAFdiXj6zhcDvErYfJ-5N8');"></div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white font-bold truncate">Dev Access Pass #402</h4>
+<p class="text-white/50 text-sm mb-2">Utility • Rare</p>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold text-lg">0.85 ETH</span>
+<span class="bg-white/5 text-white/70 text-xs px-2 py-0.5 rounded-full border border-white/10">Last Sale: 0.8</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 items-end">
+<div class="text-[#0bda19] flex items-center text-sm font-bold bg-[#0bda19]/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[16px] mr-0.5">trending_up</span>
+                                        2.4%
+                                    </div>
+<button class="size-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center text-white transition-colors group-hover:scale-105">
+<span class="material-symbols-outlined">swap_horiz</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="glass-card rounded-xl p-4 flex items-center gap-4 hover:border-primary/50 cursor-pointer group">
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0" data-alt="Modern art sculpture golden texture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4HmEleWgQ7-v5s6QonIWxxPXBYB1j1AptxVoDYgn9o1lQwiYmOvsEFOFPgWwPE7frGe1_4821k-dry0R1TMawxggBximKBLVDKl2jsZXUiiGCJB-LteJwb3Mfzmco0e5kARjdP_v751ZYG1M3ie6TqW7OUe1VzQxhewfa5LNv7EsE1xS6CAU-SOwPvrCd0SLCof22GlzWlcjmsm8vx9rpTwl1WI2SEkQQE8Kd_4Agg1fm_LwrQCioytNgPJesYYZrzflgdiPeiFs');"></div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white font-bold truncate">Golden Abstract #99</h4>
+<p class="text-white/50 text-sm mb-2">Art • Epic</p>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold text-lg">2.1 ETH</span>
+<span class="bg-white/5 text-white/70 text-xs px-2 py-0.5 rounded-full border border-white/10">Vol: 10 ETH</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 items-end">
+<div class="text-[#0bda19] flex items-center text-sm font-bold bg-[#0bda19]/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[16px] mr-0.5">trending_up</span>
+                                        15%
+                                    </div>
+<button class="size-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center text-white transition-colors group-hover:scale-105">
+<span class="material-symbols-outlined">swap_horiz</span>
+</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="glass-card rounded-xl p-4 flex items-center gap-4 hover:border-primary/50 cursor-pointer group">
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0" data-alt="Futuristic sci-fi environment blue light" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuASKuwxdyPVmbLqF_B8NWjZ2qGLicQKqOslZTdhzXJH7tYSxHUI60f9uZEg653d9L3Coq9queDX-1rBpfpxRIoLxuLvkTbC6kY47NH6dmQw3U7vmWZCgAH65QSdybx88PHu18xLURToChrsKUB1TGFHSPFef9bLd81Xh8F3m7zpZuSbT22GhX41gd9YcW0CHPbIkVmC_o8SWgCLksq0EaRDYFJ9B6d9zKo8czWuGljRWUo14MKFtwZaTRGltyKblT4pMcwjmz4q78Q');"></div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white font-bold truncate">Space Habitat Key</h4>
+<p class="text-white/50 text-sm mb-2">Gaming • Legendary</p>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold text-lg">5.0 ETH</span>
+<span class="bg-white/5 text-white/70 text-xs px-2 py-0.5 rounded-full border border-white/10">Hot</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 items-end">
+<div class="text-[#fa3f38] flex items-center text-sm font-bold bg-[#fa3f38]/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[16px] mr-0.5">trending_down</span>
+                                        1.2%
+                                    </div>
+<button class="size-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center text-white transition-colors group-hover:scale-105">
+<span class="material-symbols-outlined">swap_horiz</span>
+</button>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="glass-card rounded-xl p-4 flex items-center gap-4 hover:border-primary/50 cursor-pointer group">
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0" data-alt="Abstract glowing purple crystals" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVvpQRvu7IyJqRJOnpEBR4Kxebn6eTg50vV60reeofmZF5LO3r6Dl5rVHZqDKYeCrNVB7xZwVs4ALvZOmuv7OUq-7NKIAg6aUPLIKaMKi3rISlJGOEx7fWS0aHuk4MFPNOQ67cMtbQjqwXtIBS_rtRrYjrBoUo77GkpZ5R8n0DSW5U4qXiuQD5cTHQL18CQc7Q4Mqum1ij3ez1gLpql2Y1vDV1GBpDgSxWoC9BX7Y1S55RJssv-dhowAejsc1fKPcHBKxDAj-rIto');"></div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white font-bold truncate">Mystic Shard</h4>
+<p class="text-white/50 text-sm mb-2">Resource • Common</p>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold text-lg">0.05 ETH</span>
+<span class="bg-white/5 text-white/70 text-xs px-2 py-0.5 rounded-full border border-white/10">Vol: 500 ETH</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 items-end">
+<div class="text-[#0bda19] flex items-center text-sm font-bold bg-[#0bda19]/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[16px] mr-0.5">trending_up</span>
+                                        0.5%
+                                    </div>
+<button class="size-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center text-white transition-colors group-hover:scale-105">
+<span class="material-symbols-outlined">swap_horiz</span>
+</button>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="glass-card rounded-xl p-4 flex items-center gap-4 hover:border-primary/50 cursor-pointer group">
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0" data-alt="Modern minimal interior design render" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBf2Kp8lEyqOyoNkvxup6E7_sIvo8m0Yv1OlAvoSprf4W5bplPuhGRihb1jguN-RZyOhn6mMAh8jL-PAnVdZqQWuWv_CgPIWv9kuts8Nk3qRY9KxCBN1hCc5qaN04dysnb2e7jP1mNM41eA9zuQdN5qhP370S9d9UXJaGVcbImnPfiAye1iME_-sQTtcHc_nTnZhOxsHkT2z3F1SXtaghTJ_lHETW3Zi3MAuQvBZVrdrR1VLUYyjLgv8o0RAYy_fZLD8p6-nr_zkVE');"></div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white font-bold truncate">Penthouse Deed</h4>
+<p class="text-white/50 text-sm mb-2">Metaverse • Rare</p>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold text-lg">15 ETH</span>
+<span class="bg-white/5 text-white/70 text-xs px-2 py-0.5 rounded-full border border-white/10">1 Offer</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 items-end">
+<div class="text-[#fa3f38] flex items-center text-sm font-bold bg-[#fa3f38]/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[16px] mr-0.5">trending_down</span>
+                                        4.5%
+                                    </div>
+<button class="size-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center text-white transition-colors group-hover:scale-105">
+<span class="material-symbols-outlined">swap_horiz</span>
+</button>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="glass-card rounded-xl p-4 flex items-center gap-4 hover:border-primary/50 cursor-pointer group">
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0" data-alt="Digital art stylized skull neon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC46IpSUx-ETPMNEPFm2VDRBFLiKZma-ximu07QrTrYwnOrCUThU6hSVQJP2rLHznHZYvVSshX8t7Xzy8PbqNCoZBthBITQyB6Ty_e03nzU_S5BLT1zCxfwlqWbcXA_DjdIXa9Dqg5nRaZ-QqYgrA8ZkAWupiL_2Ix8ujmwCFBy0bdVkuOst4cb1_L0tqwuYsG7t-452jiW-6kwTB1WiWqJCRFgy1BygR48wuCcduKTRTfnkWl2krAQhFguGRUN9o9hGPKEugpYb5M');"></div>
+<div class="flex-1 min-w-0">
+<h4 class="text-white font-bold truncate">Neon Skull #01</h4>
+<p class="text-white/50 text-sm mb-2">Art • 1/1</p>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold text-lg">3.2 ETH</span>
+<span class="bg-white/5 text-white/70 text-xs px-2 py-0.5 rounded-full border border-white/10">New</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 items-end">
+<div class="text-[#0bda19] flex items-center text-sm font-bold bg-[#0bda19]/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[16px] mr-0.5">trending_up</span>
+                                        8.0%
+                                    </div>
+<button class="size-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center text-white transition-colors group-hover:scale-105">
+<span class="material-symbols-outlined">swap_horiz</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<button class="px-8 py-3 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white font-bold transition-all text-sm flex items-center gap-2">
+                                Load More Items
+                                <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Right Sidebar: Social & Chat -->
+<aside class="w-[320px] hidden xl:flex flex-col border-l border-white/5 glass-panel h-full">
+<!-- Tabs -->
+<div class="flex items-center border-b border-white/5 p-2">
+<button class="flex-1 py-3 text-sm font-bold text-primary border-b-2 border-primary">Global Chat</button>
+<button class="flex-1 py-3 text-sm font-medium text-white/50 hover:text-white transition-colors">Activity</button>
+</div>
+<!-- Chat Area -->
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+<!-- Message 1 -->
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-indigo-500 shrink-0 bg-cover bg-center" data-alt="User avatar male" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDRwupgs_xZv3fl6fipKXhpY7pbSaR86YkVkqu2wccTXbkTAgl3XHTEN-T_7sqQcLUB0P-GgJWFm0ZpIG9ULlKYIdVLasEQz4ZFSEu3js35UwrCXkZgHMR2GMfqc2ZxSEhvYIy24uRaiFQGbv1El6o4x2gEDh5z_VdjOZlM3lK7Q0wab5Eeh2SkOEHb1Z25k6pw9ziOH1Zw07EbhspWvXLOODk7Db6b12zdap7dV8yrSe4jZGQRwZ9IdTFKMk0gYOVbukkiYzdecrU')"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="text-xs font-bold text-white">AlexTrader</span>
+<span class="text-[10px] text-white/40">2m ago</span>
+</div>
+<p class="text-sm text-white/80 bg-white/5 p-2 rounded-lg rounded-tl-none">Just picked up a Neon Skull. The floor is rising fast! 🚀</p>
+</div>
+</div>
+<!-- Message 2 -->
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-pink-500 shrink-0 bg-cover bg-center" data-alt="User avatar female" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDs0ePVh_n24Gvhfsw6-cQS8B9G6S5Tt_rqt7S_LThpS7CK4RLwbkR_FZsVHvEAMCwOW8Tbtvs1nzuHvTLMelNKJl1C0ziAoI3qFP4Yi2hLBfZL1VwE-LEeh548vfYvsvVm1_WeLXASE9wH0aZI0X3WeUkK6QDGRakvpf4ny59UZYbJzVOudRmCl1tVdMSXvimY2nMM4woGIiw23DyEOZLymABKZoFQZDY9Lt1P8uhAC6XUv0VkT4ISmYkdVGveXBHE8KndT2FMhaI')"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="text-xs font-bold text-white">SarahNFT</span>
+<span class="text-[10px] text-white/40">5m ago</span>
+</div>
+<p class="text-sm text-white/80 bg-white/5 p-2 rounded-lg rounded-tl-none">Is anyone watching the Solana index? It's dipping.</p>
+</div>
+</div>
+<!-- System Message -->
+<div class="flex justify-center my-2">
+<span class="bg-primary/20 text-primary text-[10px] font-bold px-3 py-1 rounded-full">New Collection Dropped: CyberPunk v2</span>
+</div>
+<!-- Message 3 -->
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-green-500 shrink-0 bg-cover bg-center" data-alt="User avatar male with glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDySrRsehzmBEa7ThOAp8tOvidQwT1-o1PoAdUKMNbPrkFyFWuiokAnYo7tRegAl1TbilEiKjPSrDQt86JE7ge5qM-EscsEIbmec8qNPOXvh8jw3L_-pzNfFrkRAnk1q_KzJHOE9SbliXKo9PepdXI32r8HK0E-PzaVL-CcYiYYVl2K6MyVlgHxer-QeXCIGYgXXGiJjjowV_PJyeapM_v-vRZgSROUkWk8MOqhlJQo3_W25AENShqd5jeyY4dGRHOWz7P1iQ8ueEg')"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="text-xs font-bold text-white">CryptoKing</span>
+<span class="text-[10px] text-white/40">8m ago</span>
+</div>
+<p class="text-sm text-white/80 bg-white/5 p-2 rounded-lg rounded-tl-none">Anyone want to trade a Dev Access Pass for ETH?</p>
+</div>
+</div>
+<!-- Message 4 -->
+<div class="flex gap-3">
+<div class="size-8 rounded-full bg-purple-500 shrink-0 bg-cover bg-center" data-alt="User avatar male beard" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAF5TrMjkKtmH-4jPfXNJh9vJG5NrCqK-Jw61VJopzRcx5sH8WklfKxRRnO9sp3VljpWcWA8m5kMgfvjwlM_4MdkkKbIsDDA8LJpkBJgWHjPer3F3cyt874czJqGZqmbEzZ87a62VLkmBO96XgYjwioBza-xFK7wv_nwzdMZmCh7Ed55PDsHHHD8drKGilTu0dbz3Rj3-KxLkipMc-3UQiYq_bpuYo63Oc1MMIU-Jvvb_Vsi6BH-e8r88_Uj3uZBAQzdL8noBUcILg')"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<span class="text-xs font-bold text-white">HODLer_99</span>
+<span class="text-[10px] text-white/40">12m ago</span>
+</div>
+<p class="text-sm text-white/80 bg-white/5 p-2 rounded-lg rounded-tl-none">Diamond hands everyone. 💎🙌</p>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-4 border-t border-white/5 bg-black/20">
+<div class="relative">
+<input class="w-full bg-white/5 border border-white/10 rounded-full pl-4 pr-10 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-primary/50 focus:bg-white/10 transition-colors" placeholder="Type a message..." type="text"/>
+<button class="absolute right-1 top-1 size-8 rounded-full bg-primary hover:bg-primary/90 flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Mobile Chat FAB -->
+<button class="xl:hidden fixed bottom-6 right-6 size-14 rounded-full bg-primary shadow-lg shadow-primary/30 text-white flex items-center justify-center z-50">
+<span class="material-symbols-outlined text-[28px]">chat</span>
+</button>
+</div>
+</div>
+</body></html>

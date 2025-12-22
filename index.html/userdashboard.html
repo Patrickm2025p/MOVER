@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BrokerDash - User Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2930d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221b10", // Keeping the original config, though we will override main bg with gradient
+                        "glass-dark": "rgba(35, 27, 16, 0.7)",
+                        "glass-light": "rgba(255, 255, 255, 0.1)",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "3rem", "full": "9999px"},
+                    backgroundImage: {
+                        'broker-gradient': 'linear-gradient(135deg, #1e3a8a 0%, #be185d 100%)', // Blue to Pink gradient
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Styles for Glassmorphism and Transitions */
+        body {
+            font-family: "Spline Sans", "Noto Sans", sans-serif;
+        }
+        
+        .glass-panel {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .action-button-active {
+            background-color: #f2930d !important;
+            color: #231b10 !important;
+            border-color: #f2930d !important;
+        }
+
+        /* Animated Arrow logic */
+        .group:hover .arrow-icon {
+            transform: translateX(4px);
+        }
+        
+        /* Checkbox Switch Logic */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #f2930d;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #f2930d;
+        }
+
+        /* Scrollbar hiding for cleaner look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="relative flex h-screen w-full flex-col bg-broker-gradient overflow-hidden text-white">
+<!-- Top Navigation -->
+<header class="w-full z-50 px-6 py-4">
+<div class="glass-panel mx-auto max-w-[1200px] rounded-full px-6 py-3 flex items-center justify-between">
+<a href="homepage.html" class="flex items-center gap-3 text-white">
+<div class="size-8 bg-primary rounded-full flex items-center justify-center text-[#231b10]">
+<span class="material-symbols-outlined text-xl">candlestick_chart</span>
+</div>
+<h2 class="text-white text-lg font-bold tracking-tight">BrokerDash</h2>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="#">Market</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="#">Wallet</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="size-10 rounded-full glass-button flex items-center justify-center text-white relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border border-black"></span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-white/20" data-alt="Profile picture of a user looking professional" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCsQBtVN3MRlSIbdjiL9xcBHfr6g3HLAU366pH3-yxD_5r2ja1o1JjRo-lPH352MsWZT041kFzg02HDlCVNrRNzSodKQ0nm7ZFIXckesu2FxmmlWP7PO-lr1AKeIzskIB-pdB_nvN7UNC3ztiCa2FZhVkxVPgVnwDLd-EPeW2lDf3ajRFVh9u_ZmPJZ9uwN45v24IR5_oPGUYDQSZcjX2Dzja7fsPV0ii7TMTmRrqF0Wwv3UtRvFXVK8DsW4X3wXlQ_I0crxqK0NFg");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center p-6 relative overflow-y-auto no-scrollbar w-full max-w-[1200px] mx-auto">
+<!-- Welcome Message -->
+<div class="w-full text-left mb-8 animate-fade-in-up">
+<h1 class="text-4xl md:text-5xl font-bold mb-2">Command Center</h1>
+<p class="text-white/60 text-lg">Welcome back, Alex. The market is currently bullish.</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-6 w-full h-full lg:h-[600px]">
+<!-- Left Column: Action Cards -->
+<div class="flex flex-col gap-4 w-full lg:w-1/3 h-full">
+<!-- Card 1: Place Auctions (Active/Focus) -->
+<div class="glass-panel p-6 rounded-2xl flex flex-col justify-between group cursor-pointer hover:bg-white/5 transition-all h-full relative overflow-hidden">
+<div class="absolute -right-10 -top-10 size-40 bg-primary/20 rounded-full blur-3xl group-hover:bg-primary/30 transition-all"></div>
+<div class="relative z-10">
+<div class="size-12 rounded-xl bg-white/10 flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-3xl">gavel</span>
+</div>
+<h3 class="text-2xl font-bold mb-2">Place Auctions</h3>
+<p class="text-white/60 text-sm">List items for auction. Set prices, view stats and manage inventory.</p>
+</div>
+<button class="mt-6 w-full h-12 rounded-full bg-primary text-[#231b10] font-bold text-sm flex items-center justify-center gap-2 group-hover:gap-3 transition-all">
+<span>Open Form</span>
+<span class="material-symbols-outlined text-lg arrow-icon transition-transform duration-300">arrow_forward</span>
+</button>
+</div>
+<!-- Card 2: Advertise -->
+<div class="glass-panel p-5 rounded-2xl flex items-center gap-4 cursor-pointer hover:bg-white/5 transition-all group">
+<div class="size-10 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg">Advertise</h4>
+<p class="text-white/50 text-xs">Promote listings to top brokers</p>
+</div>
+<span class="material-symbols-outlined text-white/40 group-hover:text-white transition-colors">chevron_right</span>
+</div>
+<!-- Card 3: YouTube Views -->
+<div class="glass-panel p-5 rounded-2xl flex items-center gap-4 cursor-pointer hover:bg-white/5 transition-all group">
+<div class="size-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400">
+<span class="material-symbols-outlined">play_circle</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-lg">Get YouTube Views</h4>
+<p class="text-white/50 text-xs">Boost video content visibility</p>
+</div>
+<span class="material-symbols-outlined text-white/40 group-hover:text-white transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Right Column: The Auction Form (Dynamic Content) -->
+<div class="w-full lg:w-2/3 h-full glass-panel rounded-2xl p-6 lg:p-8 flex flex-col relative overflow-hidden">
+<!-- Decorative background elements -->
+<div class="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] pointer-events-none"></div>
+<div class="flex items-center justify-between mb-8 relative z-10">
+<div>
+<h2 class="text-2xl font-bold">New Listing</h2>
+<p class="text-white/50 text-sm">Fill in the details below to start your auction.</p>
+</div>
+<!-- Toggle Switch -->
+<div class="flex items-center bg-black/40 rounded-full p-1 border border-white/10">
+<button class="px-4 py-1.5 rounded-full bg-primary text-[#231b10] text-xs font-bold shadow-lg transition-all">New Item</button>
+<button class="px-4 py-1.5 rounded-full text-white/60 text-xs font-medium hover:text-white transition-all">Existing</button>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-8 flex-1 relative z-10 overflow-y-auto no-scrollbar">
+<!-- Left Form Side -->
+<div class="flex-1 flex flex-col gap-6">
+<!-- Image Upload -->
+<div class="w-full aspect-video rounded-xl border-2 border-dashed border-white/20 bg-white/5 hover:bg-white/10 transition-colors flex flex-col items-center justify-center cursor-pointer group relative overflow-hidden" data-alt="Placeholder for uploading an item image, showing a dashed border and an upload icon">
+<span class="material-symbols-outlined text-4xl text-white/40 mb-2 group-hover:text-primary transition-colors">add_photo_alternate</span>
+<span class="text-sm text-white/40 font-medium">Drop image here or browse</span>
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+<!-- Item Name -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold uppercase tracking-wider text-white/60 ml-3">Item Name</label>
+<input class="w-full bg-black/30 border border-white/10 rounded-full px-5 py-3 text-white placeholder-white/30 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="e.g. Vintage Chronograph" type="text"/>
+</div>
+<!-- Price Input Row -->
+<div class="flex gap-4">
+<div class="flex-1 flex flex-col gap-2">
+<label class="text-xs font-bold uppercase tracking-wider text-white/60 ml-3">Start Price ($)</label>
+<input class="w-full bg-black/30 border border-white/10 rounded-full px-5 py-3 text-white placeholder-white/30 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="0.00" type="number"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<label class="text-xs font-bold uppercase tracking-wider text-white/60 ml-3">Reserve ($)</label>
+<input class="w-full bg-black/30 border border-white/10 rounded-full px-5 py-3 text-white placeholder-white/30 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Optional" type="number"/>
+</div>
+</div>
+</div>
+<!-- Right Stats Side -->
+<div class="flex-1 flex flex-col gap-6 bg-black/20 rounded-xl p-5 border border-white/5">
+<h3 class="text-sm font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">insights</span>
+                            12-Month Price Statistics
+                        </h3>
+<!-- Simulated Chart -->
+<div class="flex-1 w-full min-h-[150px] flex items-end justify-between gap-1 px-2 pb-2 relative">
+<!-- Background grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+</div>
+<!-- Bars -->
+<div class="w-full bg-white/10 rounded-t-sm h-[40%] hover:bg-primary/80 transition-all cursor-help" title="Jan"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[55%] hover:bg-primary/80 transition-all cursor-help" title="Feb"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[35%] hover:bg-primary/80 transition-all cursor-help" title="Mar"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[60%] hover:bg-primary/80 transition-all cursor-help" title="Apr"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[75%] hover:bg-primary/80 transition-all cursor-help" title="May"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[65%] hover:bg-primary/80 transition-all cursor-help" title="Jun"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[80%] hover:bg-primary/80 transition-all cursor-help" title="Jul"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[50%] hover:bg-primary/80 transition-all cursor-help" title="Aug"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[90%] hover:bg-primary/80 transition-all cursor-help" title="Sep"></div>
+<div class="w-full bg-primary rounded-t-sm h-[85%] shadow-[0_0_10px_rgba(242,147,13,0.5)]" title="Oct (Current)"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[70%] hover:bg-primary/80 transition-all cursor-help" title="Nov (Forecast)"></div>
+<div class="w-full bg-white/10 rounded-t-sm h-[75%] hover:bg-primary/80 transition-all cursor-help" title="Dec (Forecast)"></div>
+</div>
+<div class="flex items-center justify-between text-xs text-white/40">
+<span>Low: $1.2k</span>
+<span>High: $4.8k</span>
+</div>
+<div class="mt-auto pt-4 border-t border-white/10">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm text-white/60">Estimated Fees</span>
+<span class="text-sm font-bold text-white">$14.50</span>
+</div>
+<button class="w-full py-3 rounded-full bg-white text-black font-bold text-sm hover:bg-primary hover:text-black transition-colors flex items-center justify-center gap-2 group">
+                                Confirm Listing
+                                <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">check</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Chat Widget -->
+<div class="fixed bottom-6 right-6 z-50">
+<button class="size-14 rounded-full bg-primary text-[#231b10] shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex items-center justify-center hover:scale-110 transition-transform cursor-pointer group relative">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+<!-- Notification dot -->
+<span class="absolute top-0 right-0 size-4 bg-red-500 rounded-full border-2 border-[#231b10]"></span>
+<!-- Tooltip -->
+<div class="absolute right-full mr-4 bg-black/80 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-medium text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                3 New Messages
+            </div>
+</button>
+</div>
+</body></html>
