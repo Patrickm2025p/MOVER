@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Placeholder logo saved as .png for convenience; it's SVG content that displays in browsers. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="100%" height="100%" fill="#0ea5a4" rx="32"/>
+  <circle cx="128" cy="96" r="44" fill="#fff" opacity="0.15"/>
+  <g transform="translate(0,24)">
+    <path d="M64 140c12-18 34-28 64-28s52 10 64 28v22a12 12 0 0 1-12 12H76a12 12 0 0 1-12-12v-22z" fill="#fff" opacity="0.12"/>
+    <text x="128" y="116" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" text-anchor="middle" alignment-baseline="middle">Chat</text>
+  </g>
+</svg>
